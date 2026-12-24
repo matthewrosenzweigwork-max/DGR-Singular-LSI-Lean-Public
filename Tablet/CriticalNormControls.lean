@@ -27,7 +27,7 @@ private theorem square_holder {α : Type*} [MeasurableSpace α] (μ : Measure α
     ring
   have hi : MemLp (S.indicator (fun _ : α => (1 : ℝ)))
       (ENNReal.ofReal (p/(p-2))) μ :=
-    memLp_indicator_const _ hS _ (Or.inr hfinite)
+    memLp_indicator_const _ hS.nullMeasurableSet _ (Or.inr hfinite)
   have hin : 0 ≤ᵐ[μ] S.indicator (fun _ : α => (1 : ℝ)) :=
     Eventually.of_forall (fun x => by simp only [Set.indicator]; split_ifs <;> norm_num)
   have h := integral_mul_le_Lp_mul_Lq_of_nonneg hpq

@@ -231,7 +231,7 @@ private theorem finCons_C1 (n : ℕ) :
   intro i
   refine Fin.cases ?_ (fun j => ?_) i
   · simpa using (contDiff_snd : ContDiff ℝ 1 (fun p : (Fin n → ℝ) × ℝ => p.2))
-  · simpa [Function.comp_def] using (contDiff_apply ℝ ℝ j).comp
+  · simpa [Function.comp_def] using (contDiff_apply ℝ (fun _ : Fin n => ℝ) j).comp
       (contDiff_fst : ContDiff ℝ 1 (fun p : (Fin n → ℝ) × ℝ => p.1))
 
 private theorem cube_integral_const (a b c : ℝ) (n : ℕ) :

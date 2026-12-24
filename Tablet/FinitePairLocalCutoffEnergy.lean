@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+
 public import Tablet.FinitePairLocalRieszControl
 public import Tablet.PairRelativeGradient
 public import Tablet.PairInteractionSource
@@ -340,7 +342,11 @@ theorem FinitePairLocalCutoffEnergy (d N : ℕ) (hd : 3 ≤ d) (hN : 2 ≤ N)
     · have hr : ContDiff ℝ 1 (fun X : E => ParticlePosition X p.1 - ParticlePosition X p.2) := by
         change ContDiff ℝ 1 (fun X : EuclideanSpace ℝ (Fin N × Fin d) =>
           WithLp.toLp 2 (fun k => X (p.1,k)) - WithLp.toLp 2 (fun k => X (p.2,k)))
-        fun_prop
+        apply ContDiff.sub
+        · apply (contDiff_piLp 2).2; intro k
+          simpa only [PiLp.toLp_apply] using (contDiff_piLp_apply 2 (i := (p.1, k)) : ContDiff ℝ 1 (fun X : EuclideanSpace ℝ (Fin N × Fin d) => X (p.1,k)))
+        · apply (contDiff_piLp 2).2; intro k
+          simpa only [PiLp.toLp_apply] using (contDiff_piLp_apply 2 (i := (p.2, k)) : ContDiff ℝ 1 (fun X : EuclideanSpace ℝ (Fin N × Fin d) => X (p.2,k)))
       simpa only [fP, if_pos hp, Function.comp_def] using hk1.comp hr
     · simpa only [fP, if_neg hp] using (contDiff_const : ContDiff ℝ 1 (fun _ : E => (0 : ℝ)))
   have hGradPoint (X : E) : ‖EuclideanGradient U X‖ ≤ (a/(N : ℝ))*∑ p : I, fF p X := by

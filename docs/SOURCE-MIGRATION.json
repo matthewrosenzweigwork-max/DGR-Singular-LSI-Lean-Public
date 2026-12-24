@@ -189,8 +189,10 @@
     },
     "Tablet/CriticalNormControls.lean": {
       "original_sha256": "25686855701bd3af7d8685ef47274b05c7998debaa6c001393dc526306a02d9c",
-      "candidate_sha256": "69c4d7dd51e76bbd97c162e4ea7e42d859c7a9d0c3412d80649711b715bedb78",
-      "compatibility_change": true
+      "candidate_sha256": "2ced21ff490eb33c0879127b2bb7a02041e0a2919314021c0332bb39d849d2c4",
+      "compatibility_change": true,
+      "before_preflight_r1_sha256": "69c4d7dd51e76bbd97c162e4ea7e42d859c7a9d0c3412d80649711b715bedb78",
+      "preflight_r1_compatibility_repair": true
     },
     "Tablet/CutoffCubeApproximation.lean": {
       "original_sha256": "18194f9dee6a67f329d5e68f1ff9bdfb0b6c4640a96360dfd7b5fc252658b693",
@@ -199,8 +201,10 @@
     },
     "Tablet/EuclideanCubeNeumann.lean": {
       "original_sha256": "f8a94ef2f90887649ca728549e61060fde4b95a737ff4e4ff816b9e972eda173",
-      "candidate_sha256": "6ae3c1b83c87be1065ee07e8d3819ebf7060ed56ad190b1213bcc052d3d79f1f",
-      "compatibility_change": false
+      "candidate_sha256": "88740c7b3ff945e52a4a0531e929059ecafddcc6761c555b1f18652047cf02e0",
+      "compatibility_change": false,
+      "before_preflight_r1_sha256": "6ae3c1b83c87be1065ee07e8d3819ebf7060ed56ad190b1213bcc052d3d79f1f",
+      "preflight_r1_compatibility_repair": true
     },
     "Tablet/EuclideanDerivativeCoordinates.lean": {
       "original_sha256": "c8c5f1c71bec8d9a316a6c52443a4717fdbcce7abff24380710e9e06bb1621a4",
@@ -264,8 +268,10 @@
     },
     "Tablet/FinitePairLocalCutoffEnergy.lean": {
       "original_sha256": "05b44c5b74296f33888790c0b483a5889ddf77c34f44c3480c9ae0f6dda56d17",
-      "candidate_sha256": "3edf17db33350f5a118036dbbac324da74af145e40874e7f8939474315d30f09",
-      "compatibility_change": false
+      "candidate_sha256": "ffb2724b61551a33a3a09906e13a1c2d98c21017daf51c4af9d425dd8be2108a",
+      "compatibility_change": false,
+      "before_preflight_r1_sha256": "3edf17db33350f5a118036dbbac324da74af145e40874e7f8939474315d30f09",
+      "preflight_r1_compatibility_repair": true
     },
     "Tablet/FinitePairLocalRieszControl.lean": {
       "original_sha256": "fb404b22f5e2cb35b6f8072aec7981d6268450c8b96608d8473cc0ed9e19f2f1",
@@ -790,5 +796,15 @@
     "GrowthClassZeroCutoffClosedPI",
     "GibbsClosedConstants",
     "GibbsClosedCoreEquality"
-  ]
+  ],
+  "preflight_r1": {
+    "failed_run": "51627209977",
+    "changed_files": [
+      "Tablet/CriticalNormControls.lean",
+      "Tablet/EuclideanCubeNeumann.lean",
+      "Tablet/FinitePairLocalCutoffEnergy.lean"
+    ],
+    "status": "compatibility repair pending next exact-commit proof-bearing preflight",
+    "math_scope": "No target theorem statement or physical definition changed."
+  }
 }

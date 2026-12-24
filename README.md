@@ -23,3 +23,5 @@ lake build Solution Challenge
 ```
 
 `Challenge` contains only five intentional theorem proof holes and the exact physical definitions; `Solution` imports the original proved library independently. The pinned Palomar preflight workflow must pass on the exact public candidate commit before [registry submission](https://submit.palomar-registry.org/).
+
+The [Lean 4.35 compatibility follow-up](docs/PREFLIGHT-R1-PORT.md) records the first preflight failure and the API/import adjustments made for the retry. No selected theorem statement was changed; the revised proof-bearing build is not yet certified.
