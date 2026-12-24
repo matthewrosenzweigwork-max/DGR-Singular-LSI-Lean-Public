@@ -1,0 +1,794 @@
+{
+  "original_commit": "61f22c57f231fe22baafd8a807df45dd05dbe05f",
+  "original_path": "trials/whole-space/project",
+  "compatibility_donor": "587bf340cfd5fcf808d37105532d470dd3552b3b",
+  "original_toolchain": "v4.33.0",
+  "donor_toolchain": "v4.35.0-rc2",
+  "candidate_toolchain": "v4.35.0",
+  "candidate_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "files": {
+    "Tablet/AtomicCoercivityExtension.lean": {
+      "original_sha256": "aba6de1d349fc1699db86134527cf91ab4f3c37c4ea94e54156f8bad67198dbd",
+      "candidate_sha256": "fdd216c126096267e6a197e2a90ace5a4fe3cf032e193bce92c139a11e2841db",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicCompactCoercivity.lean": {
+      "original_sha256": "eb7ff8672baa93057dcf3451ffddb8efd75b08344e7ae4a2ece09624aee27d41",
+      "candidate_sha256": "9cda0b66b90b145932faa223d99df90796bb3600bb8fcc52a16d5e73f8c99928",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicCoulombSourceMass.lean": {
+      "original_sha256": "5e09bb2d2e38bbbc347e50e8ae633583c28648381a690c874f2aa496e7b2d06e",
+      "candidate_sha256": "aebcb83c5eb600f45866fa4eb45a21332b414238b34529f339a244e445a0a9ac",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicForceForm.lean": {
+      "original_sha256": "66ad0b1cd04ff3e83e251b32ae7d78f80fd1d1813cdedfdf7b727426e9c7c004",
+      "candidate_sha256": "80a40bb3b0a480ba1e8e65200d480c7b59452b8edf5e291d24527c8b46a584de",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicForceWeak.lean": {
+      "original_sha256": "bb043d9d6eeab4b0b606c9057249afa687b1f4904e56860f2e2c1cb4faa5da33",
+      "candidate_sha256": "6fca3cc6c93019474390c462831ec5aabd8d9251756e98d24b7eef25b2ee76fb",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicInteractionSource.lean": {
+      "original_sha256": "03bce5471fedc50f676de04927282103d8fc6ea95790f85975d04ad10d3bc67f",
+      "candidate_sha256": "98b6f507949dfc4dc8398d0142383da00cd3a5a8766ce4c1b354a9b9726a55f4",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicLawTestControls.lean": {
+      "original_sha256": "d9ae597aa48c717f64b34165a14a0141e3214e1ceca2bffeefcc50411a1b927a",
+      "candidate_sha256": "29dd163bbffd4c10290e52c1f7a1f1d391b5f3242bb5c90f9dd61be16ae89774",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicLocalCutoffEnergy.lean": {
+      "original_sha256": "e04fa700b5a065c1e9ad167e35c1874f6c20025c11b6654090e06b6270c9382d",
+      "candidate_sha256": "9b625d39578bb50271154759ac4328e56c285a202f3403925a20984312d2c402",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicLocalRieszBounds.lean": {
+      "original_sha256": "cbf1beb4f82d523219c95ee753984447e9b34687f8d31bd225bac14d943c21e4",
+      "candidate_sha256": "7108a0185c9f85f460d87b6d3688dd772c93bc27d5791796e9c5b73e4eaf71d6",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicNormalizedSobolev.lean": {
+      "original_sha256": "27b929b99a42df223a069fed5ca7f8c5db0f3da9de58b2c567c4f220cbbf0222",
+      "candidate_sha256": "653bc1d1e094a3ef681d271065258bfc88721c9446bcc871451d7064bcf5f71a",
+      "compatibility_change": true
+    },
+    "Tablet/AtomicOneSitePI.lean": {
+      "original_sha256": "50cd8cfa13e216bf17cb596a6a213bf4fde18e3e34663c3969a3e4a8821913b5",
+      "candidate_sha256": "7619c82bbeb56677878a308a47c58af2124136785c6c499704fc6569c503ccd9",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicReferenceDensity.lean": {
+      "original_sha256": "8ef0914d06a64fec6f9dd85af31fc87ede752d08f645c53e7cb9efe42dd86174",
+      "candidate_sha256": "e3ee314035c8e71adcdc8770295bdcb97ec8294544aecbfd68b3fed5b210dc5e",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicSquaredTestTail.lean": {
+      "original_sha256": "de71275b1e6e8bf962996194af12f65d37489da210e0f5bf7b88f90597abf98e",
+      "candidate_sha256": "d5f37431c372fd9c5a634cc64dc9562e46b08f5bb7df935da6813777952c36d8",
+      "compatibility_change": false
+    },
+    "Tablet/AtomicTestClipping.lean": {
+      "original_sha256": "d7f8a81224c8f7b944100c44baf1e704cfc8bc8ad8a9df4e03ca7a6e367587ad",
+      "candidate_sha256": "149bb8017152bf6aa0a8e5c0a55e1277f74364dfc99ec1cfa33f0be622f341c5",
+      "compatibility_change": false
+    },
+    "Tablet/BoundedHessianAllCutoffsClosedPI.lean": {
+      "original_sha256": "810ae6298f92d930171a313c5ff6683d63a8825c52a67ab4edaff215d57cda0f",
+      "candidate_sha256": "9114663e380eb720289f50a0f8fdeb41546306998e06069475b8cd90ce2461bd",
+      "compatibility_change": false
+    },
+    "Tablet/BoundedHessianGrowthData.lean": {
+      "original_sha256": "3589fc3157565e1ca59c466bcc6d525467f4e57245b3bdaea80c966c064fc305",
+      "candidate_sha256": "324afde6596c46a4957d568195d8fc6082cf7642cda02c3f7b205636fa79da72",
+      "compatibility_change": false
+    },
+    "Tablet/BoundedMultiplier.lean": {
+      "original_sha256": "88e8be88b33cb440e74a81a472ad0a9b7a727afdcf536ab5f868bf9e7cbc0e28",
+      "candidate_sha256": "286cd71417b8ff28de45a3c9a94885e2a67917daaaeb3f342898ba5b8078287b",
+      "compatibility_change": false
+    },
+    "Tablet/CenteredPotentialDerivatives.lean": {
+      "original_sha256": "4521caec107081baabffc4b3c8a85d172c2f8154f33c9451e5d61acd9546347e",
+      "candidate_sha256": "579b9ce99848feacef746a1bfd0292db3f009e929f5723365eea6ae507b6a7d3",
+      "compatibility_change": false
+    },
+    "Tablet/ClosedGradientGraph.lean": {
+      "original_sha256": "136e666d39ac71673c95085a9a6567d3e85e4fffcadb823261c6879e48495e91",
+      "candidate_sha256": "8413dbc2ed56b50f080f6ef421e33aa547b24983074ea2ac1748c19080b2b68d",
+      "compatibility_change": false
+    },
+    "Tablet/ClosedPhysicalEnergy.lean": {
+      "original_sha256": "7d38574db8a5f83f7e30a422f034d8c13f3f7c970649e41cd990b95cc56ce2da",
+      "candidate_sha256": "7016869042080cd43c79b181903765acc5a764663b94873c7774d7d6b2e3ae7f",
+      "compatibility_change": false
+    },
+    "Tablet/CollisionFreeGradientCore.lean": {
+      "original_sha256": "2da569fb018c01c09468624947d2230d1d72da962699d6d5d1985d09de1ee942",
+      "candidate_sha256": "68a04c7701681b896be83515a2aed2ba44083c5464acd6fc8fd8fbff8eb9f0d2",
+      "compatibility_change": false
+    },
+    "Tablet/CollisionNull.lean": {
+      "original_sha256": "7a2b2beab371deb672165c09cc7a7cf4635806a0cbb0869601cf21ed57774cfe",
+      "candidate_sha256": "fc5a086c191eb69b689367aa4fed3041396cfd18de03ef1e7e0972707fc2907b",
+      "compatibility_change": false
+    },
+    "Tablet/CollisionSet.lean": {
+      "original_sha256": "b8d553dfb92f37ae43cb92969a8ca7553fb2bf946397e4e2227bf4768f573357",
+      "candidate_sha256": "5d749eb51b427ce2ffdf4b75f9d6098869252afd9a6d1c976ea9b0deadd98a8d",
+      "compatibility_change": false
+    },
+    "Tablet/CommonReferenceDensity.lean": {
+      "original_sha256": "fd999204f80d780d9a367af9d53d0cf1af534d4ca1737d69d29c561c3790a2db",
+      "candidate_sha256": "e33c80c3e9ed4ca94a5bd724a91663d38893ed1ff3ea42c78047b5e2ecbd67a2",
+      "compatibility_change": false
+    },
+    "Tablet/CompactGradientCalculus.lean": {
+      "original_sha256": "c49c38f7f9719f28f00179edbd60018417162e3a17c43f44959a92f0f2be4641",
+      "candidate_sha256": "7158b8fc913b2be208aea9076b5cc3116b3b01e8835bd92805b86cdebccf5d7c",
+      "compatibility_change": false
+    },
+    "Tablet/ConfigurationClosedGradientTransport.lean": {
+      "original_sha256": "8387e40dc01fab7147e2b8970faa7335f42b13330f3980fd2fe1a3039c9ae652",
+      "candidate_sha256": "cf0ec379c7493160e18e2e6e3d1e0b3e68e4e6dd00b97bf870d20eca99d7efee",
+      "compatibility_change": false
+    },
+    "Tablet/ConfigurationCollisionNull.lean": {
+      "original_sha256": "792b78e213d98bb1e25c3f5b963d087124ca3bfbc2d576a15dd3b5685600f575",
+      "candidate_sha256": "f49ace8efe3d3b3911615a0b21f042b71903b51fa3e9e09b3974e9a5b14a0b7b",
+      "compatibility_change": false
+    },
+    "Tablet/ConfigurationCoordinateTransport.lean": {
+      "original_sha256": "231d6ecf8c21b566686813bffd1eb0acad78890565be82a2b0e29eda07a33b52",
+      "candidate_sha256": "2d64337d2410e8638e56dc5ae655b35d828431bf937bc9f9c2757f5f15b2586b",
+      "compatibility_change": false
+    },
+    "Tablet/ConfigurationFlatten.lean": {
+      "original_sha256": "af8c86bcdefc6f7b55564a02fefa33247c6f1a3b95978804175cb72d40d53bb9",
+      "candidate_sha256": "28247a3611981e98a4456e1c9650a115310d113ce0bb6fee2a5a5551befa6de1",
+      "compatibility_change": false
+    },
+    "Tablet/ConfigurationGradientPullback.lean": {
+      "original_sha256": "7f1621054ba1c87e1737869d95ec6de8677c64cb0d91546b9fa5f7b5b9d34683",
+      "candidate_sha256": "132b93681b3c93fc02c716960c92b8b5c199f0e2509958772d3a0b88fe8d3288",
+      "compatibility_change": false
+    },
+    "Tablet/ConfigurationLawTranslation.lean": {
+      "original_sha256": "111b502e7097a2e14001764b03793a6d7daa6b6a4e16ebf60e326fa84f5fa593",
+      "candidate_sha256": "74d2bd53f34077957628ffcf7f9b55ef0c8fe44699b0d691e29fcb5d19961270",
+      "compatibility_change": true
+    },
+    "Tablet/ConfigurationReference.lean": {
+      "original_sha256": "c95a1c1ede1e47bf4dec4407a6b056c2baa5efbc5c0f437c4569c977cd69d0df",
+      "candidate_sha256": "6e72727a41c9b834710b405ba821b6979ab53381b8acea1a8ddae2aca041aabf",
+      "compatibility_change": false
+    },
+    "Tablet/ConfigurationReferenceProbability.lean": {
+      "original_sha256": "1369fef774e02145caebb6557fb65a2819a06f613e37bfe88da600bebb04974b",
+      "candidate_sha256": "810f7c5f999e756fa7287ba53205a05eaf801a89d8f8eb5b6761513d17195e4d",
+      "compatibility_change": true
+    },
+    "Tablet/ConfigurationTranslation.lean": {
+      "original_sha256": "96bf9308ffdfc8bb263d487e7bcd3b6f2ad76611a79b0e00eede666d39d60da4",
+      "candidate_sha256": "17dbb3eca71f96e14ee1e463428f61bee2eb89b29baaf90da9c5ecb10eeaa1a3",
+      "compatibility_change": false
+    },
+    "Tablet/ConfigurationTranslationGeometry.lean": {
+      "original_sha256": "370272f4005547f8c89894695c88df39249c43f97cf2bfee5f62b824a78d7cef",
+      "candidate_sha256": "4f0a6cd0397cbffca6c474f4672243153b0f63e06560792d0c873bc31766adb8",
+      "compatibility_change": false
+    },
+    "Tablet/ConvexReferenceNormalization.lean": {
+      "original_sha256": "bceeeeaeb78ca79fed4a12a497a69493a5359015cba6bd65eeea89e4411a99e3",
+      "candidate_sha256": "1234877ea163bcc5dd02d553370f87f93fdd8384fc028c70122698e2af156c51",
+      "compatibility_change": false
+    },
+    "Tablet/CriticalNormControls.lean": {
+      "original_sha256": "25686855701bd3af7d8685ef47274b05c7998debaa6c001393dc526306a02d9c",
+      "candidate_sha256": "69c4d7dd51e76bbd97c162e4ea7e42d859c7a9d0c3412d80649711b715bedb78",
+      "compatibility_change": true
+    },
+    "Tablet/CutoffCubeApproximation.lean": {
+      "original_sha256": "18194f9dee6a67f329d5e68f1ff9bdfb0b6c4640a96360dfd7b5fc252658b693",
+      "candidate_sha256": "12d3ab0b9948c96ee310e49aa1fd35ecfd8b858b94e4f4d389ca710cc032cea5",
+      "compatibility_change": false
+    },
+    "Tablet/EuclideanCubeNeumann.lean": {
+      "original_sha256": "f8a94ef2f90887649ca728549e61060fde4b95a737ff4e4ff816b9e972eda173",
+      "candidate_sha256": "6ae3c1b83c87be1065ee07e8d3819ebf7060ed56ad190b1213bcc052d3d79f1f",
+      "compatibility_change": false
+    },
+    "Tablet/EuclideanDerivativeCoordinates.lean": {
+      "original_sha256": "c8c5f1c71bec8d9a316a6c52443a4717fdbcce7abff24380710e9e06bb1621a4",
+      "candidate_sha256": "9958a668047f8c8defde803146e9e5e219c76522af0bcb43d1b1179c1406d1c3",
+      "compatibility_change": false
+    },
+    "Tablet/EuclideanGradient.lean": {
+      "original_sha256": "eb70eea5f3ebf9d9bbb21aa30bcd6b9df53905b989c829ce27c1a099f0179f5a",
+      "candidate_sha256": "c6e3ad263d4a97605fa853182e8e30aa1a89c6cc8d7a72293333a9942a6d159b",
+      "compatibility_change": false
+    },
+    "Tablet/EuclideanGroundState.lean": {
+      "original_sha256": "f0f4e25bae6a03b8d320ca493b639565d467a8d05a16cce769e1c21a25fe06a5",
+      "candidate_sha256": "ebe927af29a5fd507b722e16e0db82ce72fb5a0717d2ec4806e52a0c8f15c92d",
+      "compatibility_change": false
+    },
+    "Tablet/EuclideanHardy.lean": {
+      "original_sha256": "8996026f51d034c3ddf18c8ccb87e5a4df4106b707681f4e2b146066d053196f",
+      "candidate_sha256": "a8c486c670da7f6a78bab2e317e5744c0a167b4f6f21405d7a13efbff526c661",
+      "compatibility_change": true
+    },
+    "Tablet/EuclideanHessian.lean": {
+      "original_sha256": "0586c14c634fa359cb4107c391c53e96044dba19c084bb79f5d7c133e9f68ef3",
+      "candidate_sha256": "818b0b36368e9d27afb02ee9181f7e5860d806667fbd18e7151ed9b7f1e5cc59",
+      "compatibility_change": false
+    },
+    "Tablet/EuclideanLaplacian.lean": {
+      "original_sha256": "82d2f3216ea1a91b22e15ecbbde788eae2c26e0af9e037f9fc0a4affdb7d066d",
+      "candidate_sha256": "703a8aee2ce141ec1d30d70c127d7f021bb114dddf684e3d3daed728b70dd9fe",
+      "compatibility_change": false
+    },
+    "Tablet/EuclideanSobolev.lean": {
+      "original_sha256": "2720a8d594a296b466959c264c65de4527888e3c4de185d086f84421f24cf27c",
+      "candidate_sha256": "07c48a58440465f86428cd283e474804c51380fb8be20ee12b7fc06c9f4f56d7",
+      "compatibility_change": true
+    },
+    "Tablet/FiniteGibbsCommonDensity.lean": {
+      "original_sha256": "3d8a897a90c0fa9f035c948f2d8e2a3c9c7edd91feec261ee504c3a4d0283734",
+      "candidate_sha256": "3ce2a88b94c1c094090e814bde8bf46db995111a79389eaa84e1212290b5cfa1",
+      "compatibility_change": true
+    },
+    "Tablet/FiniteGibbsCompactNormalizedSobolev.lean": {
+      "original_sha256": "339f433c34f5ada99eafdf8969c722b32258b2017478afe4ef706441d7da2853",
+      "candidate_sha256": "c4855a319c6501dfad599dd588d93048799cf81d22d1659bcd93ce6fa28175b9",
+      "compatibility_change": true
+    },
+    "Tablet/FiniteGibbsMeanPartition.lean": {
+      "original_sha256": "feb04938f4cf40662b8655983e4c19da3cac8d8cce0845ffc1997ad6b6c9bb96",
+      "candidate_sha256": "bfd7d3779dc19c960163eaee18a5b28c613ac01168837df246871268d0c9bf77",
+      "compatibility_change": false
+    },
+    "Tablet/FiniteGibbsProductBoundedTilt.lean": {
+      "original_sha256": "0210b548e632e271c0bb45055436db7080d6100c7b8f524f5e173878c062347c",
+      "candidate_sha256": "0b5a948ca8313859392c5ef349c663db5ad294a52dd925053ca8b189fc8a5abc",
+      "compatibility_change": true
+    },
+    "Tablet/FiniteGibbsSquaredTestTail.lean": {
+      "original_sha256": "a1f0e2dae698ff928fa9d3a59bc88ce71ac441d507cd8a52e832e4e2a952d36f",
+      "candidate_sha256": "8610432a626c10e462edfc37a2c9372131d350eef22bcba2367bd635269244d7",
+      "compatibility_change": false
+    },
+    "Tablet/FinitePairLocalCutoffEnergy.lean": {
+      "original_sha256": "05b44c5b74296f33888790c0b483a5889ddf77c34f44c3480c9ae0f6dda56d17",
+      "candidate_sha256": "3edf17db33350f5a118036dbbac324da74af145e40874e7f8939474315d30f09",
+      "compatibility_change": false
+    },
+    "Tablet/FinitePairLocalRieszControl.lean": {
+      "original_sha256": "fb404b22f5e2cb35b6f8072aec7981d6268450c8b96608d8473cc0ed9e19f2f1",
+      "candidate_sha256": "4ed125874ea8cee267f301bc9f27c4c8ee5aec9063e79b4ed78520b77e3916ba",
+      "compatibility_change": false
+    },
+    "Tablet/FixedNGibbsAmplitudeClipping.lean": {
+      "original_sha256": "183eedaa5be0934f7bdb0cffe5b47efed6cf0852cbe8c44a6f8a93bfea15c342",
+      "candidate_sha256": "377e9b7277b67fef8286eae66314a62a0f66b98b0beb1ad2c744e247f42a58b9",
+      "compatibility_change": false
+    },
+    "Tablet/FixedNGibbsBoundedBackgroundPI.lean": {
+      "original_sha256": "861274fc0a647b07e5775dcbd7cd1d435b25752e0a76770df0d345a95eeb6711",
+      "candidate_sha256": "6728e072e379fbf9f520293fe16a38daebb4a3a6d3890941eb1a75c12fa56af4",
+      "compatibility_change": false
+    },
+    "Tablet/FixedNProductCoercivity.lean": {
+      "original_sha256": "3e2755ae2d38a04436c102bdefb86dc650ede6f72616501af5f69feec5d1840f",
+      "candidate_sha256": "1bf0f1dbb27fde815e9002dee0c2a1ae5a426d180fa2729b0b1da207f42b6eb3",
+      "compatibility_change": false
+    },
+    "Tablet/ForceExponent.lean": {
+      "original_sha256": "c1dae347df9dd6c9d0bab4bd3ddf398c2e6ceb7eab4c2cbce419cf23d9c9d63f",
+      "candidate_sha256": "36bcfaaa534f45af607b49bbbdfde36986edc3eeb088495fab0aad0f0a25fd9d",
+      "compatibility_change": false
+    },
+    "Tablet/ForceExponentRange.lean": {
+      "original_sha256": "b181e4a417a4f909453eeb385040dc3398c5bffe87caeaa66e99c8a057e10b1a",
+      "candidate_sha256": "41240d8fbc009d995d71e659e2e504d2ee8b137492cafd253e8301f139cd5584",
+      "compatibility_change": false
+    },
+    "Tablet/GaussianConfinementIntegral.lean": {
+      "original_sha256": "248e023bf6308ee619e7de52cfeee372259b9cc5a188e7329a0194e73a68f00f",
+      "candidate_sha256": "542bac62f8256722be828c67ed37228cece67a407f495ff7beab54f3c050f410",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsClosedConstants.lean": {
+      "original_sha256": "e3ee3b9f35ac9e94515039ddd7e704843558ee86497827450d0743c503baa21a",
+      "candidate_sha256": "9459f34ade4458e735b45faec1812cf7a5fcbde1c9268117939d592508a9a047",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsClosedCoreEquality.lean": {
+      "original_sha256": "c4b463c2340965edd17472de6b899d4f55dc3b2404c5a29f1aac46455d5f531b",
+      "candidate_sha256": "55f1cdf8ddf138d064c691f7863a9a8457a4ac88bdb41e920d0a41a84908d9fe",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsClosedGradientUnique.lean": {
+      "original_sha256": "c04ddfd1a7bb9d159790878e7db083284817838f9f3bd3c6d56bd208c29d27af",
+      "candidate_sha256": "5c4d11d66415b33fdd2822a58d35a95f864d08adc741d3f45b6a32450d134524",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsCompactTestCutoffLimit.lean": {
+      "original_sha256": "2d16ebf7e179d7f7279b8bb79af394b5c27a5f7eff19ae515b29239bf9b78256",
+      "candidate_sha256": "ed89595b4cfc811f89422ea92f08c77095a5697eb0b34d928083abe9f6810c76",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsInsertionReference.lean": {
+      "original_sha256": "3c23bff16f236e4ca4420e0156617177cdb3b3e0fa7b1018dbf443ed08dfad30",
+      "candidate_sha256": "3f8b07918eb16c123c923c0102ab6958a5084023c5da2fac69df7e1253cbef07",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsJumpPhysicalComparison.lean": {
+      "original_sha256": "fdd5a509da1cdc400259565ca9a9a79ec4e9bb3eb8b5bee344fcd3f84a2fdb85",
+      "candidate_sha256": "3941d98b74a475147a5a3c5a9314dbd919f0ea61ad453ae32cff5c9cf4ff0cb1",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsLaw.lean": {
+      "original_sha256": "b7c6d13831e4fe1295161537c6b2ca381c5131d5fe8f616280d6e00da0a5205d",
+      "candidate_sha256": "96006ad17b739efd21ab715c9da071cb3d28b2b7a563f54f60b3b319dcc24d6b",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsLebesgueDensity.lean": {
+      "original_sha256": "f83c81dde7184e93c6de12b5f56e33eea4cb068876c4d131380bcc61c6c4c21b",
+      "candidate_sha256": "1c6abe06c2971da7f67550b49cd7cb60aea25d5cfe257f271805e3a8b9cf86b6",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsLocalDensityBounds.lean": {
+      "original_sha256": "09776db4a0a755c1730bf9474677cdc4545d7f8dff2d878744304b13433e8635",
+      "candidate_sha256": "af6aef52f4f96a603312f37a5286e9a117adb8c76b89f29d269742d784dfffff",
+      "compatibility_change": true
+    },
+    "Tablet/GibbsObservableCutoffLimit.lean": {
+      "original_sha256": "837aa6bd943b47db02e0cf827fc931c33b33cefd51c180526a6d2f25c4ebf498",
+      "candidate_sha256": "c902d41f88bc95ce432e2eaf42976d1a6145f7b0437b19303d6d0539a924ccd2",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsPartition.lean": {
+      "original_sha256": "68fdd21ccacba0daca855ad180d13069bac53c2a5edf5fc75f2ed4de7644eab0",
+      "candidate_sha256": "419c4f8a1a4f60d0d9c2ab4aa691878219eedaf72f94842d5752d8432f4a08df",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsRawDensity.lean": {
+      "original_sha256": "e52c4cfd0970f848aef27a19717e883d125a536580c978c2ab09026a825a1555",
+      "candidate_sha256": "393a0d3395119beabe4ace53264a32a284a59274b3dcca1e87865aea04cb2f84",
+      "compatibility_change": false
+    },
+    "Tablet/GibbsSingularClosedTransfer.lean": {
+      "original_sha256": "4d4ce3fb8b1fcf3a67bb8d43c2f8965b91d1b603a839dbeed28fc5b4d1555dde",
+      "candidate_sha256": "e51ecfa31163349f4abe14a1f93a16bc826f7a52209bdfd735115363580eda9b",
+      "compatibility_change": false
+    },
+    "Tablet/GradientNormIdentity.lean": {
+      "original_sha256": "4b658ec2c60e5ccef4fc1878ceb6ba0a86cd002ef12545461808189cc2ffb842",
+      "candidate_sha256": "d7042e1ee479f8b9622807961a23c416d7062b5238c66422cae77703e063f2de",
+      "compatibility_change": false
+    },
+    "Tablet/GrowthClassNormalization.lean": {
+      "original_sha256": "3506206847d8706e39fa4323c6501424ed98905fa4d375ee56bd6a2809a58724",
+      "candidate_sha256": "2a602e2daad3201fd715ed2cc13477490cd0d663bbf5f91c8c0803a57b207a34",
+      "compatibility_change": false
+    },
+    "Tablet/GrowthClassPositiveCutoffClosedPI.lean": {
+      "original_sha256": "d8fbb7bae82ab0986669dd09770c0a8ba8fb8ca7a75a94203e945bc5cec99de3",
+      "candidate_sha256": "b53c96a20562680507322a0d7e4721d70c652becc0584a32d8b6a470bd3e0fe0",
+      "compatibility_change": false
+    },
+    "Tablet/GrowthClassPotential.lean": {
+      "original_sha256": "534c52cf35b18bbcb4981b4f58214f11fa6086bb397a205279078863210528f9",
+      "candidate_sha256": "775ea67616d5397b70e265b0331ff879798c045a161cc45af21cb6b813f80abd",
+      "compatibility_change": false
+    },
+    "Tablet/GrowthClassZeroCutoffClosedPI.lean": {
+      "original_sha256": "c301101b4053cc9b0107b05227fd58bbc084f7a00d23c6f4278201d60161b281",
+      "candidate_sha256": "c84df687c2ea85500da91a08849466ed7cdd2ba5511174f2801a16e8f26c5172",
+      "compatibility_change": false
+    },
+    "Tablet/HessianMinimizer.lean": {
+      "original_sha256": "24061c94179d77e6f8ff38d858cf3f66e6a7c206bee01c9190af5bbff1b4063d",
+      "candidate_sha256": "570b85f50c4eef086cb5782d49bc7f1045f60a349ae350fb3d928d42bdf505e5",
+      "compatibility_change": false
+    },
+    "Tablet/HessianQuadraticSupport.lean": {
+      "original_sha256": "69f9975e5004c288b0ae8710aef5b6541ad2c8eeaafb1b238ae9467b6ae2d72e",
+      "candidate_sha256": "e443c707dc6321a27e3524ac5959da4eb8bb34ec176aafc22b6ab59b544c3402",
+      "compatibility_change": false
+    },
+    "Tablet/InteractionWeight.lean": {
+      "original_sha256": "d041b680d91cbc88d9f798473c000087700fabd06b34f320d127eea081edfa0c",
+      "candidate_sha256": "e6c61799467384bc30814521dce2632d446e724ed4a345de64696e7985a4ebcb",
+      "compatibility_change": false
+    },
+    "Tablet/InteractionWeightBounds.lean": {
+      "original_sha256": "e6380d94eb77d1cce77c1dffdddbbc87e48fe05eb164429465b84717e072929d",
+      "candidate_sha256": "d707fb22765c2aa9eeae0b96e9bc4c6ecc732d754d1b616c6375ee132f37af0b",
+      "compatibility_change": false
+    },
+    "Tablet/InteractionWeightCutoffLimit.lean": {
+      "original_sha256": "7a13001f5ab50f66daceca0ec54327aa77b2557fe4bc3d43558d964e542f9665",
+      "candidate_sha256": "938856184a18521546636f7e4332427f9cef9bd2d78dbf23864ed7710cfbde79",
+      "compatibility_change": false
+    },
+    "Tablet/InteractionWeightMeasurable.lean": {
+      "original_sha256": "f723b416ace88837df45977b0fb0604b247b02894d743f4dc252d10fe707fe49",
+      "candidate_sha256": "2b86c630370a9c57a7050de0bb7a6c73ee9ae1af933ea5be6cb8de0fb349b48a",
+      "compatibility_change": false
+    },
+    "Tablet/InteractionWeightOffCollision.lean": {
+      "original_sha256": "6ad50d6413407149d857b4b2f4bd38d5a4a52eb985711840e15d7c17b9acbb45",
+      "candidate_sha256": "c1000db73408517d47aaf859a09e3ad5e490b430231e23ceae0f8a30cbd296bb",
+      "compatibility_change": false
+    },
+    "Tablet/L2MeasurePullback.lean": {
+      "original_sha256": "759a571797f34afd387176c0062dd180fec4160cbd456b534c2125a3f4818801",
+      "candidate_sha256": "8aa48516bb1a23681a6ab2fcf2112a19e1f79d7b0481060dfc15b7486c1d3fbc",
+      "compatibility_change": false
+    },
+    "Tablet/LawVariance.lean": {
+      "original_sha256": "2778e850dcddc84c7cf842c72acb7fb3709fa4917dd9d7f7ccbb643d400943cc",
+      "candidate_sha256": "cdd230999c8a6c9223d6d5bbdc7dd2a6925b0d21b1e11ea6b29aa7f05b88169a",
+      "compatibility_change": false
+    },
+    "Tablet/LpVarianceContinuity.lean": {
+      "original_sha256": "edb3bc9b4e2cc9d73b9161d78ca6a8ea9105f09d59aaebd519a559ccdbc595da",
+      "candidate_sha256": "415ad1ce97d6ee0c4160f48eabce9cab192ed5e89cbdd0a3aab0ce7c1b973e32",
+      "compatibility_change": false
+    },
+    "Tablet/MayerUniformRemainder.lean": {
+      "original_sha256": "62afaf6a718c188e83227f2fcc1285365cdb89b4d1c3482e1f448795bff1198a",
+      "candidate_sha256": "984e8c5a263b891afc4c8217e0840cb04c8a5d9b53293bcb092df19014bbb9e6",
+      "compatibility_change": false
+    },
+    "Tablet/NativeAllNRegularizedPI.lean": {
+      "original_sha256": "0a440efd62d18451211593206d61d77aa5ede6f4bf7b703734e05c1f6c0b7f41",
+      "candidate_sha256": "77bd36fda9a13da17879cb506f4aaf5732a056f79aa166c14db41a5d13b22b79",
+      "compatibility_change": false
+    },
+    "Tablet/NativeGibbsBochner.lean": {
+      "original_sha256": "3e9dec9fe053be8bbc944181be707aa5ba6f150c7f6dd9f3b3d89ad6c22eca57",
+      "candidate_sha256": "1ca63942eaaecdfe74a32d671118374f21fa56976eff0b88da69208f5e0981ad",
+      "compatibility_change": false
+    },
+    "Tablet/NativeGibbsFourCorner.lean": {
+      "original_sha256": "f408e85ef6b6bc66d988490e57760ea932853da10ca970ed54ecd16a737a7dcf",
+      "candidate_sha256": "1bf16550324ed2c505c26f55907ac5fab94c9bd649d0a062e1bac92809b82a62",
+      "compatibility_change": false
+    },
+    "Tablet/NativeGibbsJumpKernel.lean": {
+      "original_sha256": "bcd7d9dd69271119caaecb3fadbc22934baea8337343c55d91d27400358e673e",
+      "candidate_sha256": "a27ba7819d28513a3e082ed0820839cd6ebfea351f9d5ff8fab24a8d5fc75430",
+      "compatibility_change": true
+    },
+    "Tablet/NativeGibbsJumpOperator.lean": {
+      "original_sha256": "3ac13682358080ed4fd7b5d34bbd476d92a34ec235205eeeecef39a1b60872d1",
+      "candidate_sha256": "40704a5117feec5e294bd3bc56770fb4a18454c17653e82be8f1b2a1121e42c9",
+      "compatibility_change": true
+    },
+    "Tablet/NativeGibbsJumpVariance.lean": {
+      "original_sha256": "505ea2587a4fe6fea1e4c06aa6010db5d316a9ec6ba907f93e15516715e20082",
+      "candidate_sha256": "df4e59d81918dcb6f54557fc012bf0c845e8c2a4ecddc804153b5c1e72f3d237",
+      "compatibility_change": true
+    },
+    "Tablet/NativeGibbsLargeNJumpGap.lean": {
+      "original_sha256": "2be525b8d1a43094050d0393c17fa13931af969d8ced67bd8591feafb72c8e91",
+      "candidate_sha256": "205e32651243305fd50ef67371c0310d4201faaca5ce3f4e83dda1e08ac4907a",
+      "compatibility_change": true
+    },
+    "Tablet/NativeGibbsMayerContribution.lean": {
+      "original_sha256": "21f2af4cbfad8988ef82377ecb9eee0515b015705137f0443c4e2a6341316a68",
+      "candidate_sha256": "928eaf246b406d01b5e42f5c2121839fe4b0ba5f689ffaa1ec8fd6e12f9e1e02",
+      "compatibility_change": true
+    },
+    "Tablet/NativeGibbsReplacementBalance.lean": {
+      "original_sha256": "1f7f9f93910372507dd3fdbcbeae659f8bde7cd9fea24b0c297d7daeab2633bf",
+      "candidate_sha256": "b9cb12acc821147da9ed6a454bedc7fd1752b871cf44c53bc1da5a5994b009b0",
+      "compatibility_change": false
+    },
+    "Tablet/NativeGibbsSameLabel.lean": {
+      "original_sha256": "4ca3777d338e05d8e078820c8c3250f1ef3b272b281ed51dc194f98ab2103bdb",
+      "candidate_sha256": "4ebe1660bb512c826cfbabef06304c9c73d84d3431d57926eda728a34b4f4946",
+      "compatibility_change": true
+    },
+    "Tablet/NativeGibbsTransformedL2.lean": {
+      "original_sha256": "8b5f917f923fee229c3cb5bc07da483a97cc895bb0d05024ef587ab385a423f8",
+      "candidate_sha256": "16a13d141f17256692935bd74ea32e4e4a76a19c338377a03229b4f647d7eb1b",
+      "compatibility_change": true
+    },
+    "Tablet/NativeLargeNPhysicalPI.lean": {
+      "original_sha256": "3a185ad7eb77abcac8ac7adae7a8dbfc8513f5b5b0b48eeedbda32c0423afa06",
+      "candidate_sha256": "a5acbe1c2dc43e523d5b52cf4126055a0f99edc8d5bf1378aab38227ae0c781e",
+      "compatibility_change": false
+    },
+    "Tablet/NativeReferenceMayerOperator.lean": {
+      "original_sha256": "935dcf79aede4386ce04dd0546353f083e8b0727e5753179cf73bdb8cc4af985",
+      "candidate_sha256": "7369bda6dd4a97a8a7aa018ffbd4b36f3c4909d24036344ebd350c15b094fa0b",
+      "compatibility_change": true
+    },
+    "Tablet/OneParticle.lean": {
+      "original_sha256": "3a48876b7fe7687a0e526cd352cc72d428fed2f21c28f19796cd72c3816aec0b",
+      "candidate_sha256": "b051ebcba705eae0f519cbff792304f973b78cfeaa911ca899705d126b78b3de",
+      "compatibility_change": false
+    },
+    "Tablet/PairInteraction.lean": {
+      "original_sha256": "6e6554f98fe3fe6cfadaabc7854e46ef1a1d32b3c0c6893c1308416a6d8fe965",
+      "candidate_sha256": "4746146292dbb189fd239eec543b85be9c49a0e80b4e315b10e45fef63865d79",
+      "compatibility_change": false
+    },
+    "Tablet/PairInteractionCalculus.lean": {
+      "original_sha256": "b7c050e287d3f6f26a073009ac77583ef67b93514518aaba447812720f6b6a6f",
+      "candidate_sha256": "7e05d7422c353d07ea2d1767149e09e05c12917971636f97bc90aea34a536e96",
+      "compatibility_change": false
+    },
+    "Tablet/PairInteractionForceForm.lean": {
+      "original_sha256": "e24e00e3ee7e45fc183de0d167782f3726597e7db4f1e6528fc373f562bdd0d7",
+      "candidate_sha256": "0b6790075c1d8c0406559f3e4a8538d016f9c6d4dcbb590632e840b9ec75836e",
+      "compatibility_change": false
+    },
+    "Tablet/PairInteractionSource.lean": {
+      "original_sha256": "22d19ce4c9cd534c981e0e74fa679acb0bbba09c4875ea7ce245af340f286223",
+      "candidate_sha256": "eef2adf9148916b594ca5891a09685834a80c2f276ee61ff1e2e499bd2ca2635",
+      "compatibility_change": false
+    },
+    "Tablet/PairRelativeGradient.lean": {
+      "original_sha256": "ea35b63f5fbae039bfe8e36a7219aed67746b00045c45052a6c34ef34ff7154e",
+      "candidate_sha256": "232d7768171f5171b9937a0116c6f1dd6f29c9627a9e1a3155be7acad90daa13",
+      "compatibility_change": false
+    },
+    "Tablet/PairRelativeLaplacian.lean": {
+      "original_sha256": "ed2928bc4a3428559841dd883a00114de1c01e8062d99de9554420c9717b6ca1",
+      "candidate_sha256": "db28fa40d940eaaed6a4e717ba7c28fd916fe42c3b6b3e4d94384a8a1c645e2b",
+      "compatibility_change": false
+    },
+    "Tablet/ParticleConfig.lean": {
+      "original_sha256": "1ae338927bcbee309cf4fad5c88623b4e97171fdde2951b1147161094ea46689",
+      "candidate_sha256": "fc4b3781b58c37809f083b3738b82ac398584422c4f90b98af1603219a60fae3",
+      "compatibility_change": false
+    },
+    "Tablet/ParticleGradientEnergyIdentity.lean": {
+      "original_sha256": "6935ad1e37a8f39c9927e097d56c6612d1f423238c12b8a5fed5c2ec7c0c673d",
+      "candidate_sha256": "4582f90dec529b8d7c6c99bfbb11fa23097d1e1c8780f60d5ac9782b014a38a2",
+      "compatibility_change": false
+    },
+    "Tablet/ParticleInsertion.lean": {
+      "original_sha256": "048501700181eb2f371d68309851ad7ea2ccb2d528f5feb9d8f2f555e3e3010b",
+      "candidate_sha256": "8a489be8d1430bfdde75ba4a21bd71289e7aeb439a0247cf7fa306e9fe77e26f",
+      "compatibility_change": false
+    },
+    "Tablet/ParticleInsertionCalculus.lean": {
+      "original_sha256": "73b0bac4504ed335a6bfdc4719a1ab58ea638f2b5eb3bcf99cdfed1879b08020",
+      "candidate_sha256": "c852d9b0a75101470423d822812d8466dd0c4f6b4abd35b769267f62f4b942d0",
+      "compatibility_change": false
+    },
+    "Tablet/ParticlePosition.lean": {
+      "original_sha256": "ea67711ce9b94b5670a11f110b169a471ab655193cded40ff686ab3634f4024d",
+      "candidate_sha256": "9293f5bbe78d04d5d2231b505a528da245a35226329ef071f0728110e3e64f5a",
+      "compatibility_change": false
+    },
+    "Tablet/PhysicalEnergy.lean": {
+      "original_sha256": "e6b8afc73e127e2878780d33d166fe1e6f795e4a5df2f5c26ccc0ea844298d0e",
+      "candidate_sha256": "b2bea1ccb267ba08f1570dcc23c4501013a14541582bd778add4b7f0677c90b2",
+      "compatibility_change": false
+    },
+    "Tablet/PotentialBounds.lean": {
+      "original_sha256": "b3f41d64600725c27d7bc83768379217a681fbb380355aa23b7f25b4524014dc",
+      "candidate_sha256": "26b252f86ecc1b4d7abf6b1e53b8a418a4388f67f30837918c61f5bc0420280a",
+      "compatibility_change": false
+    },
+    "Tablet/Preamble.lean": {
+      "original_sha256": "a7da240ef2909808f511cacfb471f46a55ff800e625c573adae16939c3f86de6",
+      "candidate_sha256": "42ec9d51c38ec321e66d2822e68e77fad6b07fd6c890e8498a09c02e630f1b16",
+      "compatibility_change": false
+    },
+    "Tablet/ProductConfinementCalculus.lean": {
+      "original_sha256": "2cbbe283689d82db95d8dbe7ae779325614d24f16625b62bc0f3ed4e548f9d97",
+      "candidate_sha256": "bc6e921e1a9b311be3f33cc5400d7d6b4afb64d383b313cbb3c1150d486f7558",
+      "compatibility_change": false
+    },
+    "Tablet/ProductReferenceDensity.lean": {
+      "original_sha256": "a38e79bf509dc788acbe57cd56ce5826e3794c712ae02091d44c3ae28af40a93",
+      "candidate_sha256": "893b5268a65cfbfaa3e4ab1de2036d290f19691b1e007eeb9c1d278657323fbc",
+      "compatibility_change": false
+    },
+    "Tablet/QuadraticGaussianClass.lean": {
+      "original_sha256": "795d05dbfbe815d82a059e4b07aae3f8ce8911b139c3a627d9bace41d9854f26",
+      "candidate_sha256": "fd18ba55b4bdb5537b1632b07670fa2ae8771f99c58a71ba6e38d168e7f30719",
+      "compatibility_change": false
+    },
+    "Tablet/QuadraticGaussianReference.lean": {
+      "original_sha256": "b4a7fe13357e7a887a59e89e56475b4f236d5cfe6123b78c03d97f2665277bd7",
+      "candidate_sha256": "7246be3297e698ed3c8ea890f4e292eabfb906378537c824f710e94527286b45",
+      "compatibility_change": false
+    },
+    "Tablet/RawL2OperatorDescent.lean": {
+      "original_sha256": "88f97b44c694a8f7cbf9f58e919eb3231cac2ff8100bff42c8a56dca6aa769ef",
+      "candidate_sha256": "11ea9382288798733bc1621c090aad6e1ae0d2d53166647d56f6f104d25b3e1c",
+      "compatibility_change": false
+    },
+    "Tablet/ReferenceKernelSchur.lean": {
+      "original_sha256": "efe44e467458d022ac6e195f484629f60e02396f1d4c3edc8fca4d21af5f4893",
+      "candidate_sha256": "00ceeedc67ffb13b526eb9268a16feba8a6fd097ecdea8d9676ad556672a9c6d",
+      "compatibility_change": true
+    },
+    "Tablet/ReferenceLaw.lean": {
+      "original_sha256": "0f6f6a7a172222e898b11581b0ebd2025c446206747fe34b4ec11adc4b03adb9",
+      "candidate_sha256": "5b34e02948dd0ebc9196f10553865be97d1d670fa01bc2cf90c14606d55cfdd8",
+      "compatibility_change": false
+    },
+    "Tablet/ReferenceLawProbability.lean": {
+      "original_sha256": "a2ab17e0f79844619c31c6a5bb7cd8b0e02bd6cf46ca0d6a1645a2e6271238e7",
+      "candidate_sha256": "e9eb418979838d65e684403e792d8824b063873b9519b72126f36f1ecad724fa",
+      "compatibility_change": false
+    },
+    "Tablet/ReferenceOffsetDensity.lean": {
+      "original_sha256": "6784cfcbc8408c9159ca2324f890d58fbbef23ba5b2ee177e81bf0f196e93eba",
+      "candidate_sha256": "4a3370779bd5234bb280a06d24c2d30953ba8daea5885d3ddbc27e570e515709",
+      "compatibility_change": false
+    },
+    "Tablet/ReferencePartition.lean": {
+      "original_sha256": "8ec1a7bbfd4881b7539515c609d92227cd8823d517a7fbb3fba0688d9f25aaea",
+      "candidate_sha256": "b492091e39ff243f82499e176c5702967bc253536b76187ed00346e3325c89ef",
+      "compatibility_change": false
+    },
+    "Tablet/ReferenceQuadraticNormalization.lean": {
+      "original_sha256": "3f1bb0f1e4a05b0d91e103f446d60bbbfc121137f3a2b543e4fbf92cceab9f66",
+      "candidate_sha256": "a14ed6cf58bd180af608107a2655248741c5a6f777d39f321ccf595a8439ea5a",
+      "compatibility_change": false
+    },
+    "Tablet/ReferenceTranslation.lean": {
+      "original_sha256": "b098f2c7c2b6911f337294077ee102010a2cea89268289999987b41613bab98e",
+      "candidate_sha256": "9248388631078422e124044996c198ed2134d4f1401bb3ab84b74176d9ebe544",
+      "compatibility_change": false
+    },
+    "Tablet/RelativeCollisionCutoffs.lean": {
+      "original_sha256": "34cbd59b36e67894264000353edf5df25ad9360b434b1344dc0481748627c2db",
+      "candidate_sha256": "deb23325a15ad55adea00c6e8945157911cc0db0fea3a582904584e6eff6de62",
+      "compatibility_change": false
+    },
+    "Tablet/RelativePairCoordinates.lean": {
+      "original_sha256": "ea4251761d68c39b18c6ce31ddb6341cbb56041e3fd29837e8ff24a91b430b67",
+      "candidate_sha256": "75d8a68959f2dc8aa4cd120765470e50f1249ecfb4667e18bf5e3f9497aa126d",
+      "compatibility_change": false
+    },
+    "Tablet/RieszKernel.lean": {
+      "original_sha256": "60fb2ebb98723ad82ce770ed3f146dd6a2930b172101648878669129ae07d7ca",
+      "candidate_sha256": "b0230e7e9314525b573fd0e6f5e9d22c092ece8dc406cffd42a2533488858ab2",
+      "compatibility_change": false
+    },
+    "Tablet/RieszKernelBounds.lean": {
+      "original_sha256": "55781adc9d9a2583581f78c0180f4b71a9b85c43724577edfe5df4180d95c455",
+      "candidate_sha256": "966eb78b63d56c7b09964d9f5fab1c987b4051800c6f5288ffab64d766606ff6",
+      "compatibility_change": false
+    },
+    "Tablet/RieszProbabilityRows.lean": {
+      "original_sha256": "4d5020571b8fb500f66758bbd8128399574a4889311fe596b94a3abec38a1d57",
+      "candidate_sha256": "99952c6aa5658c3bc3519ae4e1cf02285b10df7e996925849f530aa96b375da8",
+      "compatibility_change": false
+    },
+    "Tablet/RowFlattenVolumePreserving.lean": {
+      "original_sha256": "d1eb83e4787b680af2195227f780af8ed13e73b5ce494a07d351b065f5eb96ab",
+      "candidate_sha256": "cc5fb0cbd1d30f7c667c6e6192b9caa2775b6bde9ea3dde0ce74d4f6717816fc",
+      "compatibility_change": false
+    },
+    "Tablet/ShiftedReference.lean": {
+      "original_sha256": "8ea00cd873c70eb1428335e8cf917c63cfd38f8c3d20c28994c7c276024ecbe7",
+      "candidate_sha256": "e91074a4ee19e5651df46caebab4cc93702aa416fbe9a1aec2f39b6e5636f011",
+      "compatibility_change": false
+    },
+    "Tablet/SinglePairGraphApproximation.lean": {
+      "original_sha256": "65cfdd686270b37ae68b012305296fb43da488be3bc4b2804a7785ba357effc8",
+      "candidate_sha256": "4583d62f7c63b865c5ef6b3dd250f66be3207118217c581a1d629a94db1bd434",
+      "compatibility_change": false
+    },
+    "Tablet/SingularGibbsNormalization.lean": {
+      "original_sha256": "fd8e6aecbe22688ddb650d73b48a2416cfd4c5305c0900df6102302ea5901bc6",
+      "candidate_sha256": "f3a22fe27b7f4ec8656b9b16697b2cea861053cf3b0fdb621a87ec07fdfe046b",
+      "compatibility_change": false
+    },
+    "Tablet/SmoothCoreClosedPI.lean": {
+      "original_sha256": "5a8f01254b4514213087a11eaec7f86ed94c415a52a52a91e3c847cb93e3fcc8",
+      "candidate_sha256": "6ac56693926e1341d5e3870c23e1eea184c50b09f404fd02c324fa79f355e874",
+      "compatibility_change": false
+    },
+    "Tablet/SmoothGradientCore.lean": {
+      "original_sha256": "9df9d02bdd432724cddc3cad114a3457080ab3f3f0326a5f228f78f256acac44",
+      "candidate_sha256": "05b2b1335b712584a36390c40403fe8ea1e5f582d8ddc43369b4112508ebd4c5",
+      "compatibility_change": false
+    },
+    "Tablet/SobolevExponent.lean": {
+      "original_sha256": "adbb20eea7c81768395feb61436429ab70d80ae851bf1a80244fc47c11868a51",
+      "candidate_sha256": "45dbbfc8d496e443888294ddeab6cd1a8134fed898c05be14821b595366345ab",
+      "compatibility_change": false
+    },
+    "Tablet/SoftGibbsNormalization.lean": {
+      "original_sha256": "1d1d60f13dfa4df8165e15948b561b5ed74fba211569435e2aae21dc65f99a52",
+      "candidate_sha256": "29e88a38e90eefc2afe1e7d4b1f327fb579825c0c4a778d3e12888e0214a643d",
+      "compatibility_change": false
+    },
+    "Tablet/SoftInteractionRegularity.lean": {
+      "original_sha256": "e108629bb9d7eec6fb01b375133917d98b3f35f6ddbbf129c82caf25a86d5ec6",
+      "candidate_sha256": "15240902e7f61b0b41dffc11b9d82210804023c050278b9033b269e3634ecd5e",
+      "compatibility_change": false
+    },
+    "Tablet/SoftRieszReferencePositive.lean": {
+      "original_sha256": "71ed0c7ed536e7957802346893b217813d7732c31fca6c8bab64595faf4d4070",
+      "candidate_sha256": "1eb428038515caf0c0a96e1502218d5b7df2b563c9867a2d095f9e30341d5742",
+      "compatibility_change": true
+    },
+    "Tablet/SpatialCutoffApproximation.lean": {
+      "original_sha256": "bbc3f0748b6b4d959591e36df7adee9d4d6c142dd08d3bc67a5fc64ad2c11c78",
+      "candidate_sha256": "f33e3e8998c3666c01276f7f456c4eabde3156dfe75015e50652ea683e19e67e",
+      "compatibility_change": false
+    },
+    "Tablet/TwoSidedPotential.lean": {
+      "original_sha256": "3844fb97c522f434978fcd12d5bcbcf10e6884f517cb8785b0981184f4b42508",
+      "candidate_sha256": "c0f55104d3462149a8933bf99525bcb261f011160f83d75083774fb6dcbf77b4",
+      "compatibility_change": false
+    },
+    "Tablet/UniformTraceAbsorption.lean": {
+      "original_sha256": "d90f21433480840f4bb4b789fb2f909eda042480c93b937e56d4297c1332ee5c",
+      "candidate_sha256": "aac08b748e3e10827bc577b52eb173b10498cae74f6f801e43230aa67f1b9b4d",
+      "compatibility_change": false
+    },
+    "Tablet/WeakPotentialForm.lean": {
+      "original_sha256": "6a33dde04c967dd5e6f2fa3c7fea17b6a5a2d857a63f0f09927240bf02fae0c6",
+      "candidate_sha256": "0d005719419ef16e4ac098e7215d6bf697a1f22349ad337e58905f9fe7ac94eb",
+      "compatibility_change": true
+    },
+    "Tablet/WeightedGradientClosability.lean": {
+      "original_sha256": "0d4e1f2c5f3c004336a891746cfd0e6d982672b2ab4f8826e14451af2edfbb2b",
+      "candidate_sha256": "7fb038548c6f265f485702720c1764ab045c3ec0f156fcc5c5de2ca6f07f3c42",
+      "compatibility_change": false
+    },
+    "Tablet/WeightedIntegralCauchySchwarz.lean": {
+      "original_sha256": "606dbd1a42ae221a970c9d01b04863296377ed10ef4a3722cc56ac32d8b55a78",
+      "candidate_sha256": "9a51bff6f6a3f0a7ac961e0fc3299c5f57df1ead4378a1cf5c3e9277c10ceff4",
+      "compatibility_change": false
+    },
+    "Tablet/WeightedJointRowL2.lean": {
+      "original_sha256": "a03e4579a9dbd914c6aacc4374aa09ed64b7c4979aba9b00d21a1f9aab85fa1b",
+      "candidate_sha256": "1477b9b5b0bc933f0d656e10a66b7ae90fcd2d3c44496eefa4f2f67265beafaf",
+      "compatibility_change": false
+    },
+    "Tablet/WeightedLocalRestriction.lean": {
+      "original_sha256": "b2076693366aafd06353501d2712ea4aaa6c1a08b64e7ac86d676f31ccdb4f0f",
+      "candidate_sha256": "2c009bcfa2f3e8590045d147e28ea6c9ac12674323e8ac16f247ed0be7e5f6d8",
+      "compatibility_change": false
+    },
+    "Tablet/WeightedMeanJointL2.lean": {
+      "original_sha256": "9962d4f39f76e246a33ab57102ad676ee8fd0c24cbb6e349aee60becfe4cab64",
+      "candidate_sha256": "356fde83c912da3582f9b87ca94ad8eccef26ef733e39ac1b4dfbc25f7e2c9f2",
+      "compatibility_change": true
+    },
+    "Tablet/WeightedPairCapacity.lean": {
+      "original_sha256": "f8d6c173a2c16efd7a076320bf7a48112b5c84ac859b4a86c0ce0b06192e719e",
+      "candidate_sha256": "beede9ccbde7677143de63edfe087e3cabdebe8456fb734c84c75c5fb49ffbca",
+      "compatibility_change": false
+    },
+    "Tablet/WeightedSpatialApproximation.lean": {
+      "original_sha256": "713cd23328710948c74c71229049ecbbef2b72a1e4159115ac6abc485b7fe561",
+      "candidate_sha256": "1e6c3ab3ee85575fff02d75e13d30a015d33eca64eab1a404140d2eb2b9a394b",
+      "compatibility_change": false
+    },
+    "Tablet.lean": {
+      "original_sha256": "1b162b6bb5c8c13c375d1da990a166cd287ef2f9a36c18093c7d5e94820f7af5",
+      "candidate_sha256": "40753ef1e14f3535085a720e92c69126867911a1a29fac0f7442f4c890003390",
+      "compatibility_change": false
+    }
+  },
+  "challenge_sha256": "92080b70351c32b497648d9f0946c811b867e499c97c21bc8e28e7cfbde37bb2",
+  "theorem_names": [
+    "BoundedHessianAllCutoffsClosedPI",
+    "GrowthClassPositiveCutoffClosedPI",
+    "GrowthClassZeroCutoffClosedPI",
+    "GibbsClosedConstants",
+    "GibbsClosedCoreEquality"
+  ]
+}

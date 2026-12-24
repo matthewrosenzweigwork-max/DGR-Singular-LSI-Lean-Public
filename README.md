@@ -1,44 +1,25 @@
-# Singular Riesz functional inequalities in Lean
+# Uniform whole-space Riesz Poincaré inequalities — sub-Coulomb and Coulomb
 
-Matias Delgadino, Rishabh Gvalani, and Matthew Rosenzweig.
+Matias Delgadino, Rishabh Gvalani, Matthew Rosenzweig.
 
-This repository contains the Lean proof sources for periodic logarithmic Sobolev and Poincaré inequalities and whole-space Riesz Poincaré inequalities. Precise assumptions and conclusions are given by the declarations linked below. The whole-space component does not claim a whole-space logarithmic Sobolev inequality.
+Particle-number-uniform whole-space Riesz Poincaré inequalities in dimensions d≥3 for 0<s≤d−2. The three principal endpoints treat two-sided Hessian bounds and general growth-class assumptions, bounded positive measurable multipliers, bounded nonnegative coupling intervals, positive cutoffs and the singular zero-cutoff limit. The growth-class statements retain all three class-uniform, individual-potential, and standard Gaussian clauses. The inequalities hold on the closed physical gradient graph. Two further proved declarations identify constants in that graph and equality with the closure of the collision-free smooth core. This project makes no whole-space logarithmic Sobolev inequality claim.
 
-## Proof sources
+## Exact theorem scope
 
-- [Periodic library](trials/periodic/project/Tablet.lean): 312 proof modules, including the uniform, modulated, and external-potential full-gradient inequalities.
-- [Whole-space library](trials/whole-space/project/Tablet.lean): 154 proof modules, including bounded-Hessian and growth-class closed Poincaré inequalities.
-- [Periodic application checks](trials/periodic/applications/) and [whole-space application checks](trials/whole-space/applications/) provide concrete specialization and statement checks.
+- `BoundedHessianAllCutoffsClosedPI` — Bounded Hessian, all nonnegative cutoffs: uniform closed-gradient Poincaré inequality
+- `GrowthClassPositiveCutoffClosedPI` — Growth class, positive cutoff: fixed growth class, individual potential, and Gaussian clauses
+- `GrowthClassZeroCutoffClosedPI` — Growth class, zero cutoff: fixed growth class, individual potential, and Gaussian clauses
+- `GibbsClosedConstants` — Constant function belongs to the closed gradient graph with gradient zero
+- `GibbsClosedCoreEquality` — Closure of the collision-free core equals the full closed gradient graph
 
-All 466 proof modules are dependencies of their respective library entrypoint. The proof files, application files, toolchain declarations, and dependency manifests are unchanged from the source snapshot. Historical duplicate trees, archived ZIP files, and operational logs are omitted.
+Source: [exact public snapshot](https://github.com/matthewrosenzweigwork-max/DGR-Singular-LSI-Lean-Public/tree/61f22c57f231fe22baafd8a807df45dd05dbe05f/trials/whole-space/project). Only the authorized whole-space proof source and packaging are licensed here under Apache-2.0; no manuscript or other historical trial component is included. `docs/SOURCE-MIGRATION.json` and `docs/DONOR-API-DIFF.txt` identify the historical source and separately reviewed October compatibility changes. `docs/donor/` preserves relevant donor documentation; old compiler and pipeline pins in those historical notes are not the current pin. The original source reports successful historical verification; the candidate is an independently staged port requiring fresh proof-bearing verification.
 
-## Build
-
-Install elan from its official distribution. In either `trials/periodic/project` or `trials/whole-space/project`, run:
+## Build and check
 
 ```sh
 lake exe cache get
 lake build
+lake build Solution Challenge
 ```
 
-Both projects pin Lean 4.33.0 and Mathlib commit `db584cd6d46c92f209a44c0f1c829460d327499d`. The exact transitive dependency revisions are in each `lake-manifest.json`.
-
-To run a Lean kernel replay after building, use `lake env leanchecker Tablet.ModuleName`, replacing `ModuleName` with the module being checked. Application checks are supplied separately and may require adding their containing directory to the Lean search path.
-
-## Provenance and verification
-
-`SOURCE_MANIFEST.json` records the SHA-256 and original Git blob identity of every copied input. Run `python3 scripts/check-source-integrity.py` to check those bytes.
-
-The source snapshot had successful source builds, kernel replays, and type/axiom checks in its original verification campaign; its GitHub verification run on 14 October 2026 also passed. This clean mirror preserves the checked proof bytes. Publication of this mirror is not a new independent kernel-verification run. Standard logical axioms permitted by the source projects are `propext`, `Classical.choice`, and `Quot.sound`.
-
-The upstream snapshot is commit `664d3fdb102267d3e7440fd4889dc2fe1a354855`. No upstream runtime Git history is imported. Historical certificates and logs remain in the authors' original repository.
-
-## Diffusive Poincaré extension
-
-The [diffusive Poincaré extension](Poincare/Diffusive/) supplies separately buildable periodic and whole-space packages. Its scope, verification, and license are documented there.
-
-## Citation
-
-See [CITATION.bib](CITATION.bib). This repository is a software source release; it is not a substitute for the forthcoming mathematical paper.
-
-No new license is assigned to the original snapshot in `trials/`. Third-party dependencies retain their respective licenses.
+`Challenge` contains only five intentional theorem proof holes and the exact physical definitions; `Solution` imports the original proved library independently. The pinned Palomar preflight workflow must pass on the exact public candidate commit before [registry submission](https://submit.palomar-registry.org/).

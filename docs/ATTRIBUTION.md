@@ -1,0 +1,3 @@
+# Attribution
+
+Original whole-space Lean proof development by Matias Delgadino, Rishabh Gvalani, and Matthew Rosenzweig: [61f22c57f231fe22baafd8a807df45dd05dbe05f](https://github.com/matthewrosenzweigwork-max/DGR-Singular-LSI-Lean-Public/tree/61f22c57f231fe22baafd8a807df45dd05dbe05f/trials/whole-space/project). The root `trials` snapshot had no new licence; the responsible maintainer has separately authorized Apache-2.0 for this extracted whole-space code-only component. No manuscript or unrelated historical trials are included. Compatibility donor: `587bf340cfd5fcf808d37105532d470dd3552b3b`; exact changes and source hashes are recorded in `SOURCE-MIGRATION.json` and `DONOR-API-DIFF.txt`. Third-party Lean and Mathlib dependencies retain their own licences.

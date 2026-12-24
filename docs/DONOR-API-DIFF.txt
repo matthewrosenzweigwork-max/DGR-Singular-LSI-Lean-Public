@@ -1,0 +1,370 @@
+--- original/Tablet/AtomicNormalizedSobolev.lean
++++ candidate/Tablet/AtomicNormalizedSobolev.lean
+@@ -1,6 +1,7 @@
+ import Tablet.AtomicCoercivityExtension
+ import Tablet.EuclideanSobolev
+ import Mathlib.MeasureTheory.Function.LpSpace.Complete
++import Mathlib.Analysis.Calculus.FDeriv.Measurable
+ import Mathlib.Tactic
+ set_option maxHeartbeats 1600000
+ open MeasureTheory Set Filter
+@@ -40,8 +41,11 @@
+     (hi : Integrable (fun x => ‖EuclideanGradient g x‖^2)) :
+     eLpNorm (EuclideanGradient g) 2 volume =
+       ENNReal.ofReal (∫ x, ‖EuclideanGradient g x‖^2) ^ (1/2 : ℝ) := by
++  have hgm : AEStronglyMeasurable (EuclideanGradient g) volume :=
++    ((InnerProductSpace.toDual ℝ (OneParticle d)).symm.continuous.measurable.comp
++      (measurable_fderiv ℝ g)).aestronglyMeasurable
+   rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+-    (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)]
++    (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hgm]
+   norm_num only [ENNReal.toReal_ofNat]
+   congr 1
+   rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall (fun x => sq_nonneg _))]
+@@ -209,6 +213,7 @@
+   have hnorm : eLpNorm (tr f) (SobolevExponent d hd) volume ≤ T :=
+     Lp.eLpNorm_le_of_ae_tendsto hnormbound
+       (fun n => (htrreg (fn n) (hreg n).1).continuous.aestronglyMeasurable)
++      (htrreg f hf).continuous.aestronglyMeasurable
+       (Eventually.of_forall (fun x => by
+         exact ((hval x).mul_const (Real.exp (-H x/2))).const_mul (Real.sqrt r)))
+   exact ⟨htrreg f hf, hiMass, hg.1, hcap, hnorm⟩--- original/Tablet/ConfigurationLawTranslation.lean
++++ candidate/Tablet/ConfigurationLawTranslation.lean
+@@ -59,7 +59,7 @@
+       (ConfigurationReference d N μ).map ((ConfigurationTranslation a).toMeasurableEquiv) =
+         ConfigurationReference d N (μ.map (oneShift a)) := by
+     letI : IsProbabilityMeasure (μ.map (oneShift a)) :=
+-      Measure.isProbabilityMeasure_map (oneShift a).measurable.aemeasurable
++      inferInstance
+     unfold ConfigurationReference
+     rw [← Measure.pi_map_pi (fun _ : Fin N => (oneShift a).measurable.aemeasurable)]
+     have hF : Measurable (fun Y : Fin N → OneParticle d =>
+--- original/Tablet/ConfigurationReferenceProbability.lean
++++ candidate/Tablet/ConfigurationReferenceProbability.lean
+@@ -5,11 +5,11 @@
+     MeasureTheory.IsProbabilityMeasure (ConfigurationReference d N μ) := by
+ -- BODY
+   unfold ConfigurationReference
+-  apply MeasureTheory.Measure.isProbabilityMeasure_map
+   have hflat : Continuous (fun Y : Fin N → OneParticle d =>
+       WithLp.toLp 2 (fun ik : Fin N × Fin d => Y ik.1 ik.2)) := by
+     apply (PiLp.continuous_toLp 2 (fun _ : Fin N × Fin d => ℝ)).comp
+     apply continuous_pi
+     intro ik
+     exact (PiLp.continuous_apply 2 (fun _ : Fin d => ℝ) ik.2).comp (continuous_apply ik.1)
+-  exact hflat.measurable.aemeasurable+  exact (MeasureTheory.Measure.isProbabilityMeasure_map_iff
++    hflat.measurable.aemeasurable).mpr inferInstance--- original/Tablet/CriticalNormControls.lean
++++ candidate/Tablet/CriticalNormControls.lean
+@@ -62,7 +62,7 @@
+   have hp' : 0 < (p : ℝ) := by linarith
+   have hp0 : p ≠ 0 := by exact_mod_cast hp'.ne'
+   have hpE : (p : ℝ≥0∞) ≠ 0 := by exact_mod_cast hp0
+-  have hmem : MemLp ψ p μ := ⟨hψ, hcap.trans_lt hT⟩
++  have hmem : MemLp ψ p μ := hcap.trans_lt hT
+   have hi : Integrable (fun x => |ψ x|^(p : ℝ)) μ := by
+     simpa only [ENNReal.coe_toReal, Real.norm_eq_abs] using
+       (integrable_norm_rpow_iff hψ hpE ENNReal.coe_ne_top).2 hmem
+@@ -74,7 +74,7 @@
+     rw [heq]
+     simpa [Real.rpow_natCast, Real.norm_eq_abs] using hsquare
+   have H := ENNReal.rpow_le_rpow hcap hp'.le
+-  rw [eLpNorm_nnreal_pow_eq_lintegral hp0] at H
++  rw [eLpNorm_nnreal_pow_eq_lintegral hp0 hψ] at H
+   have heq : (∫⁻ x, ‖ψ x‖ₑ^(p : ℝ) ∂μ) =
+       ENNReal.ofReal (∫ x, |ψ x|^(p : ℝ) ∂μ) := by
+     rw [ofReal_integral_eq_lintegral_ofReal hi
+--- original/Tablet/EuclideanHardy.lean
++++ candidate/Tablet/EuclideanHardy.lean
+@@ -285,8 +285,6 @@
+         simpa using (tendsto_const_nhds (x:=‖x‖^2)).add (hεlim.pow 2)
+       have hh := (tendsto_const_nhds (x:=(ψ x)^2)).div ht hn
+       convert hh using 1
+-      funext n
+-      simp only [Pi.div_apply]
+   have hbound (n : ℕ) := euclidean_hardy_regularized hd (hε n) ψ hψ hcψ
+   exact le_of_tendsto (tendsto_const_nhds.mul hlim) (Filter.Eventually.of_forall hbound)
+ end EuclideanHardy
+--- original/Tablet/EuclideanSobolev.lean
++++ candidate/Tablet/EuclideanSobolev.lean
+@@ -15,9 +15,13 @@
+   refine ⟨MeasureTheory.eLpNormLESNormFDerivOfEqInnerConst
+     (MeasureTheory.volume : MeasureTheory.Measure E) 2, ?_⟩
+   intro f hf hs
++  have hgrad : Continuous (EuclideanGradient f) :=
++    (InnerProductSpace.toDual ℝ E).symm.continuous.comp (hf.continuous_fderiv (by norm_num))
+   have hnorm : MeasureTheory.eLpNorm (fderiv ℝ f) 2 MeasureTheory.volume =
+       MeasureTheory.eLpNorm (EuclideanGradient f) 2 MeasureTheory.volume :=
+     MeasureTheory.eLpNorm_congr_norm_ae
++      (hf.continuous_fderiv (by norm_num)).aestronglyMeasurable
++      hgrad.aestronglyMeasurable
+       (Filter.Eventually.of_forall (fun x => (GradientNormIdentity f x).2.symm))
+   rw [← hnorm]
+   apply MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq_inner
+--- original/Tablet/FiniteGibbsCommonDensity.lean
++++ candidate/Tablet/FiniteGibbsCommonDensity.lean
+@@ -148,7 +148,7 @@
+     have hprod : (∏ i : Fin N, q (ParticlePosition X i)) ≤ Q^N*Real.exp (-(κ/2)*‖X‖^2) := by
+       calc
+         _ ≤ ∏ i : Fin N, Q*Real.exp (-(κ/2)*‖ParticlePosition X i‖^2) :=
+-          Finset.prod_le_prod (s:=Finset.univ) (fun i _ => hqnonneg (ParticlePosition X i))
++          Finset.prod_le_prod₀ (s:=Finset.univ) (fun i _ => hqnonneg (ParticlePosition X i))
+             (fun i _ => hqupper (ParticlePosition X i))
+         _ = _ := by
+           rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,← Real.exp_sum,he]
+@@ -172,7 +172,7 @@
+     let a := Real.exp (-Mloc R)/(L*G)
+     have ha : 0 < a := div_pos (Real.exp_pos _) (mul_pos (by linarith) hG)
+     have hp : a^N ≤ ∏ i : Fin N, q (ParticlePosition X i) := by
+-      have h := Finset.prod_le_prod (s:=Finset.univ) (fun i _ => ha.le)
++      have h := Finset.prod_le_prod₀ (s:=Finset.univ) (fun i _ => ha.le)
+         (fun i _ => hqlower R hR (ParticlePosition X i) ((hposnorm X i).trans hx))
+       simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using h
+     have hn := mul_le_mul hp (Real.exp_le_exp.mpr (neg_le_neg hU))
+--- original/Tablet/FiniteGibbsCompactNormalizedSobolev.lean
++++ candidate/Tablet/FiniteGibbsCompactNormalizedSobolev.lean
+@@ -194,9 +194,11 @@
+     (((henergylim.add (hmasslim.const_mul C)).const_mul 2).eventually
+       (eventually_lt_nhds hlt)).mono fun n hn => hn.le
+   have gradient_L2 (g : ParticleConfig d N → ℝ)
++      (hgm : AEStronglyMeasurable (EuclideanGradient g) volume)
+       (hi : Integrable (fun X => ‖EuclideanGradient g X‖^2) volume) :
+       eLpNorm (EuclideanGradient g) 2 volume=ENNReal.ofReal (∫ X, ‖EuclideanGradient g X‖^2)^(1/2:ℝ) := by
+-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2:ℝ≥0∞) ≠ 0) (by norm_num : (2:ℝ≥0∞) ≠ ⊤)]
++    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2:ℝ≥0∞) ≠ 0)
++      (by norm_num : (2:ℝ≥0∞) ≠ ⊤) hgm]
+     norm_num only [ENNReal.toReal_ofNat]
+     congr 1
+     rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun X => sq_nonneg _)]
+@@ -210,7 +212,8 @@
+     have hgn := hgb (fn n) (hreg n).1 (hreg n).2
+     have hs := hSob (tr (fn n)) (htr (fn n) (hreg n).1) hcomp
+     change eLpNorm (tr (fn n)) p volume ≤ S*eLpNorm (EuclideanGradient (tr (fn n))) 2 volume at hs
+-    rw [gradient_L2 _ hgn.1] at hs
++    rw [gradient_L2 _
++      (continuous_gradient (tr (fn n)) (htr (fn n) (hreg n).1)).aestronglyMeasurable hgn.1] at hs
+     apply hs.trans
+     exact mul_le_mul_of_nonneg_left (ENNReal.rpow_le_rpow (ENNReal.ofReal_le_ofReal (hgn.2.trans hn)) (by norm_num : (0:ℝ) ≤ 1/2)) (by positivity)
+   let q := fun X : ParticleConfig d N => Real.exp (-Htot X/2)
+@@ -268,6 +271,7 @@
+   have hnorm : eLpNorm (tr f) p volume ≤ T :=
+     Lp.eLpNorm_le_of_ae_tendsto hnormbound
+       (fun n => (htr (fn n) (hreg n).1).continuous.aestronglyMeasurable)
++      (htr f hf).continuous.aestronglyMeasurable
+       (Eventually.of_forall fun X => ((hval X).mul_const (Real.exp (-Htot X/2))).const_mul (Real.sqrt r))
+   have hcrit := CriticalNormControls volume p hpcrit T hT (tr f) (htr f hf).continuous.aestronglyMeasurable hnorm
+   rw [heq]
+--- original/Tablet/FiniteGibbsProductBoundedTilt.lean
++++ candidate/Tablet/FiniteGibbsProductBoundedTilt.lean
+@@ -36,10 +36,10 @@
+     ⟨(hbounds x).1,(hbounds x).2.trans ((div_le_iff₀ hm).mp hcontrast)⟩
+   have hprod (X : ParticleConfig d N) : m^N ≤ w X ∧ w X ≤ L^N*m^N := by
+     constructor
+-    · have h := Finset.prod_le_prod (s:=Finset.univ) (fun i _ => hm.le)
++    · have h := Finset.prod_le_prod₀ (s:=Finset.univ) (fun i _ => hm.le)
+         (fun i _ => (hbound (ParticlePosition X i)).1)
+       simpa [w] using h
+-    · have h := Finset.prod_le_prod (s:=Finset.univ)
++    · have h := Finset.prod_le_prod₀ (s:=Finset.univ)
+         (fun i _ => hm.le.trans (hbound (ParticlePosition X i)).1)
+         (fun i _ => (hbound (ParticlePosition X i)).2)
+       simpa only [w,Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_pow] using h
+--- original/Tablet/GibbsLocalDensityBounds.lean
++++ candidate/Tablet/GibbsLocalDensityBounds.lean
+@@ -34,9 +34,9 @@
+     constructor
+     · calc
+         _ = ∏ _ : Fin N, blo := by simp
+-        _ ≤ B X := Finset.prod_le_prod (fun _ _ => hlo.le) (fun i _ => (hbounds _).1)
++        _ ≤ B X := Finset.prod_le_prod₀ (fun _ _ => hlo.le) (fun i _ => (hbounds _).1)
+     · calc
+-        B X ≤ ∏ _ : Fin N, bhi := Finset.prod_le_prod
++        B X ≤ ∏ _ : Fin N, bhi := Finset.prod_le_prod₀
+           (fun i _ => hlo.le.trans (hbounds _).1) (fun i _ => (hbounds _).2)
+         _ = _ := by simp
+   have he : Continuous e := by
+--- original/Tablet/NativeGibbsJumpKernel.lean
++++ candidate/Tablet/NativeGibbsJumpKernel.lean
+@@ -3,7 +3,7 @@
+ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+ import Mathlib.Tactic
+ open MeasureTheory Filter Set
+-open scoped InnerProduct ENNReal BigOperators
++open scoped ENNReal BigOperators
+ set_option autoImplicit false
+ set_option maxHeartbeats 2000000
+ -- [TABLET NODE: NativeGibbsJumpKernel]
+--- original/Tablet/NativeGibbsJumpOperator.lean
++++ candidate/Tablet/NativeGibbsJumpOperator.lean
+@@ -108,8 +108,8 @@
+        ‖h.toLp (f ∘ T)‖ ≤ ‖hf.toLp f‖ := by
+      dsimp only
+      rw [Lp.norm_toLp,Lp.norm_toLp]
+-     apply ENNReal.toReal_mono hf.2.ne
+-     rw [← eLpNorm_map_measure (hf.mono_measure hdom).1 hT.aemeasurable]
++     apply ENNReal.toReal_mono hf.ne
++     rw [← eLpNorm_map_measure (hf.mono_measure hdom).aestronglyMeasurable hT.aemeasurable]
+      exact eLpNorm_mono_measure f hdom
+   dsimp only
+   let P := GibbsLaw (N:=N) μ s coupling ε
+@@ -195,13 +195,13 @@
+       simp only [Function.comp_def] at ho hn
+       have htriangle : eLpNorm (delta f i) 2 J ≤
+           eLpNorm (fun p => f (ParticleInsertion p.1 i p.2)) 2 J+eLpNorm (fun p => f p.1) 2 J :=
+-        eLpNorm_sub_le hs.2.1.1 hs.1.1 (by norm_num)
++        eLpNorm_sub_le (by norm_num)
+       calc
+         _ ≤ (eLpNorm (fun p => f (ParticleInsertion p.1 i p.2)) 2 J+
+             eLpNorm (fun p => f p.1) 2 J).toReal :=
+-          ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hs.2.1.2.ne,hs.1.2.ne⟩) htriangle
++          ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hs.2.1.ne,hs.1.ne⟩) htriangle
+         _ = (eLpNorm (fun p => f (ParticleInsertion p.1 i p.2)) 2 J).toReal+
+-            (eLpNorm (fun p => f p.1) 2 J).toReal := ENNReal.toReal_add hs.2.1.2.ne hs.1.2.ne
++            (eLpNorm (fun p => f p.1) 2 J).toReal := ENNReal.toReal_add hs.2.1.ne hs.1.ne
+         _ ≤ (eLpNorm f 2 P).toReal+(eLpNorm f 2 P).toReal := add_le_add hn ho
+         _ = _ := by ring
+     exact RawL2OperatorDescent (delta · i) 2 (by norm_num) hmem hae hadd hsmul hbound
+--- original/Tablet/NativeGibbsJumpVariance.lean
++++ candidate/Tablet/NativeGibbsJumpVariance.lean
+@@ -157,7 +157,7 @@
+     have hw := WeightedJointRowL2 P μ (r i) (hrm i) (hr i) (fun q => f (ParticleInsertion q.1 i q.2)) hj
+     have hAC : P.prod μ ≪ J i := withDensity_absolutelyContinuous' (hrm i).ennreal_ofReal.aemeasurable
+       (Eventually.of_forall fun q => ne_of_gt (ENNReal.ofReal_pos.mpr (Real.exp_pos _)))
+-    have hfm := hj.1.mono_ac hAC
++    have hfm := hj.aestronglyMeasurable.mono_ac hAC
+     filter_upwards [hw.2.1.prod_right_ae,hfm.prodMk_left] with X hX hXm
+     rw [htilt X i]
+     have hn (z : OneParticle d) : 0 ≤ (Z X i)⁻¹*r i (X,z) := mul_nonneg (inv_nonneg.mpr (hZ X i).le) (hr i (X,z)).1
+--- original/Tablet/NativeGibbsLargeNJumpGap.lean
++++ candidate/Tablet/NativeGibbsLargeNJumpGap.lean
+@@ -4,7 +4,7 @@
+ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+ import Mathlib.Tactic
+ open MeasureTheory Filter Set
+-open scoped InnerProduct InnerProductSpace ENNReal BigOperators
++open scoped InnerProductSpace ENNReal BigOperators
+ set_option autoImplicit false
+ set_option maxHeartbeats 2000000
+ -- [TABLET NODE: NativeGibbsLargeNJumpGap]
+@@ -108,7 +108,7 @@
+         filter_upwards [hg.coeFn_toLp] with x hx
+         simp [v₀,hx,g,pow_two]
+       rw [integral_congr_ae he]
+-      simpa [c] using (ProbabilityTheory.variance_eq_integral hf.1.aemeasurable).symm
++      simpa [c] using (ProbabilityTheory.variance_eq_integral hf.aestronglyMeasurable.aemeasurable).symm
+     have hpair : inner ℝ v₀ (L v₀)=inner ℝ v (L v) := by
+       rw [hLv,hsub,inner_sub_left]
+       rw [hself w v,hw,inner_zero_left,sub_zero]
+--- original/Tablet/NativeGibbsMayerContribution.lean
++++ candidate/Tablet/NativeGibbsMayerContribution.lean
+@@ -5,7 +5,7 @@
+ import Mathlib.Algebra.Order.Chebyshev
+ import Mathlib.Tactic
+ open MeasureTheory Filter Set
+-open scoped InnerProduct ENNReal BigOperators
++open scoped ENNReal BigOperators
+ set_option autoImplicit false
+ set_option maxHeartbeats 2000000
+ -- [TABLET NODE: NativeGibbsMayerContribution]
+--- original/Tablet/NativeGibbsSameLabel.lean
++++ candidate/Tablet/NativeGibbsSameLabel.lean
+@@ -204,7 +204,7 @@
+     filter_upwards [conditional_slice_L2 f hf i] with X hX
+     have hm : (∫ z, f (ParticleInsertion X i z) ∂νi X)=mi X :=
+       conditional_integral_formula X i _
+-    rw [ProbabilityTheory.variance_eq_integral hX.1.aemeasurable,hm,
++    rw [ProbabilityTheory.variance_eq_integral hX.aestronglyMeasurable.aemeasurable,hm,
+       conditional_integral_formula X i]
+     change _=Zi X*((∫ z, ri (X,z)*(f (ParticleInsertion X i z)-mi X)^2 ∂μ)/Zi X)
+     field_simp [show Zi X ≠ 0 from (hZ X i).ne']
+--- original/Tablet/NativeGibbsTransformedL2.lean
++++ candidate/Tablet/NativeGibbsTransformedL2.lean
+@@ -93,7 +93,7 @@
+   refine ⟨hmem, ?_, ?_⟩
+   · apply eventually_all.mpr
+     intro i
+-    filter_upwards [(hmem i).1.1.prodMk_left, (hmem i).1.integrable_sq.prod_right_ae] with X hm hi
++    filter_upwards [(hmem i).1.aestronglyMeasurable.prodMk_left, (hmem i).1.integrable_sq.prod_right_ae] with X hm hi
+     exact (memLp_two_iff_integrable_sq hm).mpr hi
+   · intro i j
+     let Q := (P.prod μ).prod μ
+--- original/Tablet/NativeReferenceMayerOperator.lean
++++ candidate/Tablet/NativeReferenceMayerOperator.lean
+@@ -4,7 +4,6 @@
+ import Tablet.ReferenceKernelSchur
+ import Mathlib.Tactic
+ open MeasureTheory Filter Set
+-open scoped InnerProduct
+ set_option autoImplicit false
+ set_option maxHeartbeats 1500000
+ -- [TABLET NODE: NativeReferenceMayerOperator]
+--- original/Tablet/ReferenceKernelSchur.lean
++++ candidate/Tablet/ReferenceKernelSchur.lean
+@@ -8,7 +8,6 @@
+ import Mathlib.Probability.Moments.Variance
+ import Mathlib.Tactic
+ open MeasureTheory Filter Set
+-open scoped InnerProduct
+ set_option autoImplicit false
+ set_option maxHeartbeats 1500000
+ universe u
+--- original/Tablet/SoftRieszReferencePositive.lean
++++ candidate/Tablet/SoftRieszReferencePositive.lean
+@@ -6,7 +6,6 @@
+ import Mathlib.MeasureTheory.Function.L2Space
+ import Mathlib.Tactic
+ open MeasureTheory Filter Set
+-open scoped InnerProduct
+ set_option autoImplicit false
+ set_option maxHeartbeats 1500000
+ -- [TABLET NODE: SoftRieszReferencePositive]
+--- original/Tablet/WeakPotentialForm.lean
++++ candidate/Tablet/WeakPotentialForm.lean
+@@ -15,8 +15,13 @@
+   obtain ⟨C, hC⟩ := EuclideanSobolev (ι := Fin d) (by simpa using hd)
+   refine ⟨C, ?_⟩
+   intro f hf hc
++  have hgrad : Continuous (EuclideanGradient f) :=
++    (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin d))).symm.continuous.comp
++      (hf.continuous_fderiv (by norm_num))
+   have hn : eLpNorm (EuclideanGradient f) 2 volume = eLpNorm (fderiv ℝ f) 2 volume :=
+-    eLpNorm_congr_norm_ae (Filter.Eventually.of_forall (fun x => (GradientNormIdentity f x).2))
++    eLpNorm_congr_norm_ae hgrad.aestronglyMeasurable
++      (hf.continuous_fderiv (by norm_num)).aestronglyMeasurable
++      (Filter.Eventually.of_forall (fun x => (GradientNormIdentity f x).2))
+   simpa only [Fintype.card_fin, criticalExponent, hn] using hC f hf hc
+ private theorem transition_deriv_zero_left {x : ℝ} (hx : x ≤ 0) :
+     deriv Real.smoothTransition x = 0 := by
+@@ -340,12 +345,12 @@
+     measurableSet_le measurable_const (continuous_abs.measurable.comp hψ)
+   have H : eLpNorm (({x | 2 * t ≤ |ψ x|} : Set Ω).indicator (fun _ => t)) p μ ≤
+       eLpNorm (fun x => squareRamp t (ψ x)) p μ := by
+-    apply eLpNorm_mono
++    apply eLpNorm_mono (aestronglyMeasurable_const.indicator hE)
+     intro x
+     by_cases hx : 2 * t ≤ |ψ x|
+     · simp [Set.indicator, hx, squareRamp_one_of_double_le_abs t (ψ x) ht hx]
+     · simp [Set.indicator, hx]
+-  rw [eLpNorm_indicator_const hE hp hpfin, Real.enorm_eq_ofReal (le_of_lt ht)] at H
++  rw [eLpNorm_indicator_const hE.nullMeasurableSet hp hpfin, Real.enorm_eq_ofReal (le_of_lt ht)] at H
+   exact H
+ -- Squaring the genuine Euclidean Sobolev inequality gives the precise measure exponent.
+ private theorem ramp_level_sobolev (d : ℕ) (hd : 3 ≤ d) :
+@@ -388,6 +393,7 @@
+   rw [he] at Hsq
+   have hn := eLpNorm_nnreal_pow_eq_lintegral (μ := volume)
+     (f := fderiv ℝ (fun y => squareRamp t (ψ y))) (p := (2 : ℝ≥0)) (by norm_num)
++    (Hr.continuous_fderiv (by norm_num)).aestronglyMeasurable
+   norm_num only [NNReal.coe_ofNat, ENNReal.rpow_natCast] at hn
+   have hc : ((2 : ℝ≥0) : ℝ≥0∞) = 2 := by norm_num
+   rw [hc] at hn
+--- original/Tablet/WeightedMeanJointL2.lean
++++ candidate/Tablet/WeightedMeanJointL2.lean
+@@ -23,7 +23,7 @@
+   have hw := WeightedJointRowL2 P μ r hrm hr ψ hψ
+   have hDi : Integrable D P := hw.2.1.integral_prod_left
+   have hZm : AEStronglyMeasurable Z P := hrm.aestronglyMeasurable.integral_prod_right'
+-  have hTm : AEStronglyMeasurable T P := hw.2.2.1.1
++  have hTm : AEStronglyMeasurable T P := hw.2.2.1.aestronglyMeasurable
+   have hmm : AEStronglyMeasurable m P := hTm.div₀ hZm
+   have hri (x : α) : Integrable (fun y => r (x,y)) μ :=
+     (integrable_const (1:ℝ)).mono' (hrm.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
