@@ -246,7 +246,7 @@ lemma boxDensity_le {s b β : ℝ} (hb : 0 ≤ b) (hβ : 0 ≤ β) {q : OneParti
       (div_nonneg (mul_nonneg hb hβ) (Nat.cast_nonneg _)) s X))
   have h2 : ∏ i, q (ParticlePosition X i) ≤ qh ^ N := by
     calc ∏ i, q (ParticlePosition X i) ≤ ∏ _i : Fin N, qh :=
-          Finset.prod_le_prod (fun _ _ => (hq0 _).le) fun _ _ => hqh _
+          Finset.prod_le_prod₀ (fun _ _ => (hq0 _).le) fun _ _ => hqh _
       _ = qh ^ N := by simp
   calc _ ≤ 1 * ∏ i, q (ParticlePosition X i) :=
         mul_le_mul_of_nonneg_right h1 (Finset.prod_nonneg fun i _ => (hq0 _).le)
@@ -436,7 +436,7 @@ theorem smallN_of_osc (hosc : LocLipOscillationStmt) : SmallNStmt := by
   have hmq_rat : ∀ X ∈ cubeBox d N, ∀ Y ∈ cubeBox d N, mq X ≤ D * mq Y := by
     intro X hX Y hY
     calc mq X ≤ ∏ i, (Real.exp Δ * q (ParticlePosition Y i)) :=
-          Finset.prod_le_prod (fun i _ => (hq0 _).le) fun i _ =>
+          Finset.prod_le_prod₀ (fun i _ => (hq0 _).le) fun i _ =>
             hratio _ _ (hbox X hX i) (hbox Y hY i)
       _ = Real.exp Δ ^ N * mq Y := by
           rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]

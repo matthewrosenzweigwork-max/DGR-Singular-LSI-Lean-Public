@@ -122,7 +122,7 @@ lemma weight_nonneg {d : ℕ} (L : ℕ) (κ : Fin d → ℤ) (y : OneParticle d)
   Finset.prod_nonneg fun _ _ => bump_nonneg _
 
 lemma weight_le_one {d : ℕ} (L : ℕ) (κ : Fin d → ℤ) (y : OneParticle d) : weight L κ y ≤ 1 :=
-  Finset.prod_le_one (fun _ _ => bump_nonneg _) fun _ _ => bump_le_one _
+  Finset.prod_le_one₀ (fun _ _ => bump_nonneg _) fun _ _ => bump_le_one _
 
 lemma contDiff_smoothInterp {d : ℕ} (R L : ℕ) (a : (Fin d → ℤ) → ℝ) :
     ContDiff ℝ ∞ (smoothInterp (d := d) R L a) := by
@@ -324,7 +324,7 @@ lemma abs_prod_sub_prod_le {ι : Type*} (s : Finset ι) (u v : ι → ℝ) (hu0 
   | insert j s hj ih =>
     rw [Finset.prod_insert hj, Finset.prod_insert hj, Finset.sum_insert hj]
     have hP0 : 0 ≤ ∏ i ∈ s, v i := Finset.prod_nonneg fun i _ => hv0 i
-    have hP1 : ∏ i ∈ s, v i ≤ 1 := Finset.prod_le_one (fun i _ => hv0 i) fun i _ => hv1 i
+    have hP1 : ∏ i ∈ s, v i ≤ 1 := Finset.prod_le_one₀ (fun i _ => hv0 i) fun i _ => hv1 i
     have e : u j * ∏ i ∈ s, u i - v j * ∏ i ∈ s, v i =
         u j * (∏ i ∈ s, u i - ∏ i ∈ s, v i) + (u j - v j) * ∏ i ∈ s, v i := by ring
     rw [e]

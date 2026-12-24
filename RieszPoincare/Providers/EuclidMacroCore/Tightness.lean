@@ -99,10 +99,10 @@ theorem empiricalTightness : EmpiricalTightnessStmt := by
   have hemp : ∀ k, AEMeasurable (fun X : ParticleConfig d (N k) => empiricalProb X) (ν k) :=
     fun k => continuous_empiricalProb.measurable.aemeasurable
   let law : ℕ → ProbabilityMeasure (ProbabilityMeasure (OneParticle d)) :=
-    fun k => ProbabilityMeasure.map ⟨ν k, hν k⟩ (hemp k)
+    fun k => ProbabilityMeasure.map ⟨ν k, hν k⟩ (fun X => empiricalProb X)
   have hlaw : ∀ k, (law k : Measure (ProbabilityMeasure (OneParticle d))) =
       (ν k).map (fun X => empiricalProb X) := fun k =>
-    ProbabilityMeasure.toMeasure_map _ _
+    ProbabilityMeasure.toMeasure_map _
   -- tightness of the tail of the laws
   have htight : IsTightMeasureSet
       {((P : ProbabilityMeasure (ProbabilityMeasure (OneParticle d))) :

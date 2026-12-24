@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+
 public import RieszPoincare.Providers.EuclidPosCore.ForceConv
 public import RieszPoincare.Providers.EuclidPosCore.Steps
 
@@ -76,7 +78,7 @@ lemma desym_R (hs : 0 < s) (hb : 0 < b) {r : ℝ} (hr : 0 < r) (μ : Measure (On
     refine (integrable_const K).mono' (hkc.comp (continuous_const.sub continuous_id)
       ).aestronglyMeasurable (ae_of_all _ fun y => hK _)
   simp_rw [hinner]
-  rw [← Measure.integral_toReal_rnDeriv_mul hac]
+  rw [← MeasureTheory.integral_toReal_rnDeriv_mul hac]
   rfl
 
 lemma ae_ne_diag {t₀ : ℝ} (ht : 0 < t₀) (μ : Measure (OneParticle d)) [IsProbabilityMeasure μ]

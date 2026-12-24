@@ -267,7 +267,7 @@ theorem class_uniform_cube_poincare {lam Lam C₀ : ℝ} (hlam : 0 < lam) (hLam 
     set T := ∫ x in openCube d R, u x ^ 2 * Real.exp (-V x)
     set E := ∫ x in openCube d R, ‖gradient h x‖ ^ 2 * Real.exp (-V x)
     have hsub : openCube d R₀ ⊆ openCube d R := openCube_mono hRR.le
-    have hsplit := integral_diff (μ := volume) (measurableSet_openCube R₀)
+    have hsplit := setIntegral_sdiff (μ := volume) (measurableSet_openCube R₀)
       (integrableOn_openCube hcU hR0.le) hsub
     -- inner cube
     have hin : ∫ x in openCube d R₀, u x ^ 2 * Real.exp (-V x) ≤ K₀ * E := by

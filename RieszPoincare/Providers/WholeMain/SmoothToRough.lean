@@ -144,7 +144,7 @@ theorem tendsto_gibbsMoment {s κ : ℝ} (hs : 0 < s) (hκ : 0 ≤ κ)
         Real.exp (N * C₁) * Real.exp (-c * ‖X‖ ^ 2) := by
       calc ∏ i, Real.exp (-Vs k (ParticlePosition X i))
           ≤ ∏ i : Fin N, Real.exp (C₁ - c * ‖ParticlePosition X i‖ ^ 2) :=
-            Finset.prod_le_prod (fun i _ => (Real.exp_pos _).le)
+            Finset.prod_le_prod₀ (fun i _ => (Real.exp_pos _).le)
               fun i _ => Real.exp_le_exp.2 (by linarith [henv k (ParticlePosition X i)])
         _ = Real.exp (N * C₁) * Real.exp (-c * ‖X‖ ^ 2) := by
             rw [← Real.exp_sum, ← Real.exp_add, norm_sq_config, Finset.sum_sub_distrib,

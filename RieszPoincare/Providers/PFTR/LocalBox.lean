@@ -113,7 +113,7 @@ theorem qb_local_box_poincare (hd : 2 ≤ d) {s b B lam Lam C₀ : ℝ} (hs : 0 
   have hmq_rat : ∀ X ∈ boxR d N R, ∀ Y ∈ boxR d N R, mq X ≤ D * mq Y := by
     intro X hX Y hY
     calc mq X ≤ ∏ i, (Real.exp Δ * q (ParticlePosition Y i)) :=
-          Finset.prod_le_prod (fun i _ => (hq0 _).le) fun i _ =>
+          Finset.prod_le_prod₀ (fun i _ => (hq0 _).le) fun i _ =>
             qb_refDensity_ratio hlam hLam hC₀ hV hR.le (mem_boxR_coord hX i) (mem_boxR_coord hY i)
       _ = Real.exp Δ ^ N * mq Y := by
           rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]

@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+
 public import RieszPoincare.Providers.EuclidStationary.ConstOfWeakGrad
 public import RieszPoincare.Providers.EuclidStationary.WellGradient
 public import Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv
@@ -57,7 +59,7 @@ theorem weakEq_of_firstOrder_zero {s b : ℝ} (μ : Measure (OneParticle d)) [Is
   have h := hFO _ hv hvs
   unfold FirstOrderEq at h
   rw [zero_div, zero_mul] at h
-  rw [Measure.integral_toReal_rnDeriv_mul hac, ← h]
+  rw [MeasureTheory.integral_toReal_rnDeriv_mul hac, ← h]
   congr 1
   ext x
   rw [divergence_smul_const (hψ.differentiable (by simp)), real_inner_smul_left,

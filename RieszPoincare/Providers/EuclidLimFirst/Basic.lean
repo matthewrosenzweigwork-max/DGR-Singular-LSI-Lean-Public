@@ -167,7 +167,7 @@ lemma continuous_hiF {Lam : ℝ} {V : OneParticle d → ℝ} (hV : Continuous V)
 lemma empiricalProb_coe {N : ℕ} (hN : 0 < N) (X : ParticleConfig d N) :
     (empiricalProb X : Measure (OneParticle d)) =
       ∑ i : Fin N, ((N : ℝ≥0∞)⁻¹ • Measure.dirac (ParticlePosition X i)) := by
-  simp [empiricalProb, hN, empiricalMeasure, Finset.smul_sum]
+  simp [EuclidMacroCore.empiricalProb, hN, EuclidMacroCore.empiricalMeasure, Finset.smul_sum]
 
 lemma integral_empirical {N : ℕ} (hN : 0 < N) (X : ParticleConfig d N)
     (φ : OneParticle d → ℝ) :

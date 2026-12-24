@@ -129,7 +129,7 @@ lemma lintegral_sigmaS {q : OneParticle d → ℝ} (hq0 : ∀ x, 0 < q x) (hqc :
   have hpre : cfgOf ⁻¹' cfgBox d n (bulkRadius N) = Set.univ.pi fun _ : Fin n => Ω := by
     ext Y; simp [cfgBox, particlePosition_cfgOf, Ω]
   refine ⟨c₀ ^ n * cH, fun g hg => ?_⟩
-  rw [hpi, Measure.map_smul, lintegral_smul_measure, ← hpre,
+  rw [hpi, Measure.map_smul _ continuous_cfgOf.measurable.aemeasurable, lintegral_smul_measure, ← hpre,
     ← Measure.restrict_map continuous_cfgOf.measurable (measurableSet_cfgBox n _), hCR,
     restrict_withDensity (measurableSet_cfgBox n _), lintegral_withDensity_eq_lintegral_mul _ hρm hg,
     Measure.restrict_smul, lintegral_smul_measure, smul_eq_mul, smul_eq_mul, mul_assoc]

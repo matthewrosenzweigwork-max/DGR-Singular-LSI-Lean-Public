@@ -266,7 +266,7 @@ theorem prod_exp_le {N : ℕ} {b b' : OneParticle d → ℝ} {a : ℝ} (h : ∀ 
       Real.exp (N * a) * ∏ i, Real.exp (b (ParticlePosition X i)) := by
   calc ∏ i, Real.exp (b' (ParticlePosition X i))
       ≤ ∏ i : Fin N, (Real.exp (b (ParticlePosition X i)) * Real.exp a) :=
-        Finset.prod_le_prod (fun i _ => (Real.exp_pos _).le) fun i _ => by
+        Finset.prod_le_prod₀ (fun i _ => (Real.exp_pos _).le) fun i _ => by
           rw [← Real.exp_add]; exact Real.exp_le_exp.2 (h _)
     _ = Real.exp (N * a) * ∏ i, Real.exp (b (ParticlePosition X i)) := by
         rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin,

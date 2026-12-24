@@ -143,7 +143,7 @@ lemma blkW_le {s b θ : ℝ} (hb : 0 ≤ b) (hθ : 0 ≤ θ) {q : OneParticle d 
       (blkCross_nonneg hb S X y) (blkOuter_nonneg hb S X))))
   have e3 : ∏ a, q (ParticlePosition y a) ≤ qh ^ S.card := by
     calc ∏ a, q (ParticlePosition y a) ≤ ∏ _a : Fin S.card, qh :=
-          Finset.prod_le_prod (fun _ _ => (hq0 _).le) fun _ _ => hqh _
+          Finset.prod_le_prod₀ (fun _ _ => (hq0 _).le) fun _ _ => hqh _
       _ = qh ^ S.card := by simp
   have hp : 0 ≤ ∏ a, q (ParticlePosition y a) := Finset.prod_nonneg fun _ _ => (hq0 _).le
   unfold blkW blkMult
@@ -341,7 +341,7 @@ lemma blkMult_ratio {s b θ Γ : ℝ} {q : OneParticle d → ℝ} (hb : 0 < b) (
   have e2 : ∏ a, q (ParticlePosition y a) ≤
       Real.exp 1 ^ n₀ * ∏ a, q (ParticlePosition y' a) := by
     calc ∏ a, q (ParticlePosition y a) ≤ ∏ a, (Real.exp 1 * q (ParticlePosition y' a)) :=
-          Finset.prod_le_prod (fun _ _ => (hq0 _).le) fun a _ => hq y hy y' hy' a
+          Finset.prod_le_prod₀ (fun _ _ => (hq0 _).le) fun a _ => hq y hy y' hy' a
       _ = Real.exp 1 ^ S.card * ∏ a, q (ParticlePosition y' a) := by
           rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
       _ ≤ Real.exp 1 ^ n₀ * ∏ a, q (ParticlePosition y' a) :=
