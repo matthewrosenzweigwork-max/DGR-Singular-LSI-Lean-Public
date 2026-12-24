@@ -54,7 +54,7 @@ lemma integral_norm_le_of_memLp_two {f : OneParticle d → OneParticle d} (hf : 
     hf.aestronglyMeasurable
   have hexp : (1 / (1 : ℝ≥0∞).toReal - 1 / (2 : ℝ≥0∞).toReal) = (1 / 2 : ℝ) := by norm_num
   rw [hexp] at h
-  rw [integral_norm_eq_lintegral_enorm hf.aestronglyMeasurable, ← eLpNorm_one_eq_lintegral_enorm]
+  rw [integral_norm_eq_lintegral_enorm hf.aestronglyMeasurable, ← eLpNorm_one_eq_lintegral_enorm hf.aestronglyMeasurable]
   have hfin : eLpNorm f 2 μ * μ univ ^ (1 / 2 : ℝ) ≠ ⊤ :=
     ENNReal.mul_ne_top hf.eLpNorm_ne_top
       (ENNReal.rpow_ne_top_of_nonneg (by norm_num) (measure_ne_top μ univ))
@@ -184,7 +184,7 @@ theorem exists_bounded_rep (μ : Measure (OneParticle d)) [IsFiniteMeasure μ]
   have hmem : MemLp Gm 2 μ := (Lp.memLp G).ae_eq hGe
   set A : Set (OneParticle d) := {x | L < ‖Gm x‖} with hA_def
   have hA : MeasurableSet A := measurableSet_lt measurable_const hGmm.norm
-  have hmemA : MemLp (A.indicator Gm) 2 μ := hmem.indicator hA
+  have hmemA : MemLp (A.indicator Gm) 2 μ := hmem.indicator hA.nullMeasurableSet
   have h1 : g (hmemA.toLp (A.indicator Gm)) = ∫ x in A, ‖Gm x‖ ^ 2 ∂μ := by
     rw [← hG, MeasureTheory.L2.inner_def, ← integral_indicator hA]
     refine integral_congr_ae ?_

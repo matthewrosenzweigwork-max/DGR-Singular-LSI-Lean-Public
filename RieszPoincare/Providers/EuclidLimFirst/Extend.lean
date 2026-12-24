@@ -61,7 +61,7 @@ lemma abs_divergence_sub_le {u v : OneParticle d → OneParticle d} (x : OnePart
     rw [← inner_sub_left, ← ContinuousLinearMap.sub_apply]
     refine (abs_real_inner_le_norm _ _).trans ?_
     have h1 := (fderiv ℝ u x - fderiv ℝ v x).le_opNorm (EuclideanSpace.single i (1 : ℝ))
-    simp only [EuclideanSpace.norm_single, norm_one, mul_one] at h1 ⊢
+    simp only [PiLp.norm_single, norm_one, mul_one] at h1 ⊢
     exact h1
   refine (Finset.sum_le_sum fun i _ => this i).trans (le_of_eq ?_)
   simp

@@ -567,7 +567,9 @@
     },
     "RieszPoincare/Providers/EuclidLimFirst/Extend.lean": {
       "original_sha256": "18e70eeb2f75008cfd20ba434546a5a9d268335609a0ae4cc2e0c25d4855db00",
-      "port_sha256": "47950fe46db58702e0bd1dd29c13d048a948078e89d3142ab0e81ec247338d8e"
+      "port_sha256": "27dcca049a7bf36ec87ce8e784b83ee4ca07016d48ddd80d90b561d96b196820",
+      "before_preflight_r3_sha256": "47950fe46db58702e0bd1dd29c13d048a948078e89d3142ab0e81ec247338d8e",
+      "preflight_r3_compatibility_repair": true
     },
     "RieszPoincare/Providers/EuclidLimFirst/FiniteN.lean": {
       "original_sha256": "bea2c3aee22e49c2643316221fe12e50dae8c09aaf1decfd4a20a900edc8e0d7",
@@ -1147,11 +1149,13 @@
     },
     "RieszPoincare/Providers/MarkLog/Harnack.lean": {
       "original_sha256": "0b26d9963cea0fdbbc225e46dadf579baa404040a727a9babd479b80f76e485a",
-      "port_sha256": "33de272bf159a3409e1b00a79744e6ed1d5a6e7e96c67a86fb62aed1d193f3b7",
+      "port_sha256": "cce25e8544936d3039f54918aab426cbec63a4bba4fd5d1411de0ea25e6da95e",
       "before_preflight_r1_sha256": "f89d28497c8074cba467f75a0860a3617b96e9357e028f6bdea8d75aee9f0f4e",
       "preflight_r1_compatibility_repair": true,
       "before_preflight_r2_sha256": "463f457a8dd52382ed4ce5d1ce001215996295ce295c05acdcdca2ce2cfb462a",
-      "preflight_r2_compatibility_repair": true
+      "preflight_r2_compatibility_repair": true,
+      "before_preflight_r3_sha256": "33de272bf159a3409e1b00a79744e6ed1d5a6e7e96c67a86fb62aed1d193f3b7",
+      "preflight_r3_compatibility_repair": true
     },
     "RieszPoincare/Providers/MarkLog/LipRep.lean": {
       "original_sha256": "8957dc6badb0f8fcfbf2e8508b465f87aa6496aaddaaed897f7ea15e8ac8519a",
@@ -1179,7 +1183,9 @@
     },
     "RieszPoincare/Providers/MarkRep/Represent.lean": {
       "original_sha256": "869b7c7f243f7737e6678e4b1addfd5014f0ac7862739739bca4f1f0fe5c71f5",
-      "port_sha256": "0a87f490b67e5cdd94299586932facadde129eb5ce590ec53e9ee7be94648470"
+      "port_sha256": "0a327cd89c76694bc878baae07eaa4af7c9f5514f40a157d3c2b0b3d225987d7",
+      "before_preflight_r3_sha256": "0a87f490b67e5cdd94299586932facadde129eb5ce590ec53e9ee7be94648470",
+      "preflight_r3_compatibility_repair": true
     },
     "RieszPoincare/Providers/Norm/Bridge.lean": {
       "original_sha256": "e638d23d831702f8457ae8842c832610ad4ce50a4cebc89bd2e1f08f6c9634df",
@@ -2300,6 +2306,16 @@
       "RieszPoincare/Providers/WholeFTR/LocalBox.lean",
       "RieszPoincare/Providers/WholeMain/SmoothToRough.lean",
       "RieszPoincare/Providers/WholeMicro/Upstream/Micro/DiluteFlow.lean"
+    ],
+    "status": "compatibility repair pending exact-commit proof-bearing preflight",
+    "math_scope": "No target theorem statement or physical definition changed."
+  },
+  "preflight_r3": {
+    "failed_run": "51634516602",
+    "changed_files": [
+      "RieszPoincare/Providers/EuclidLimFirst/Extend.lean",
+      "RieszPoincare/Providers/MarkLog/Harnack.lean",
+      "RieszPoincare/Providers/MarkRep/Represent.lean"
     ],
     "status": "compatibility repair pending exact-commit proof-bearing preflight",
     "math_scope": "No target theorem statement or physical definition changed."

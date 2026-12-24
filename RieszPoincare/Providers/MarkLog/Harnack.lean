@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+public import Mathlib.Analysis.Calculus.ParametricIntegral
 
 public import RieszPoincare.Providers.EuclidPosCore.Mollify
 
