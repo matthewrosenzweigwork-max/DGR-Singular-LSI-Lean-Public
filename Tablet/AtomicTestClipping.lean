@@ -51,7 +51,7 @@ private theorem transformed_square_holder {α : Type*} [MeasurableSpace α] (μ 
     ring
   have hi : MemLp (S.indicator (fun _ : α => (1 : ℝ)))
       (ENNReal.ofReal (p/(p-2))) μ :=
-    memLp_indicator_const _ hS _ (Or.inr hfinite)
+    memLp_indicator_const _ hS.nullMeasurableSet _ (Or.inr hfinite)
   have hin : 0 ≤ᵐ[μ] S.indicator (fun _ : α => (1 : ℝ)) :=
     Filter.Eventually.of_forall (fun x => by simp only [Set.indicator]; split_ifs <;> norm_num)
   have h := integral_mul_le_Lp_mul_Lq_of_nonneg hpq
@@ -104,7 +104,7 @@ private theorem local_potential_markov {α : Type*} [MeasurableSpace α] (μ : M
   have hB : MeasurableSet B := hK.inter (measurableSet_lt measurable_const hU)
   have hBfinite : μ B ≠ ⊤ := ne_top_of_le_ne_top hfinite (measure_mono inter_subset_left)
   have hi : Integrable (B.indicator (fun _ : α => (1 : ℝ))) μ :=
-    memLp_one_iff_integrable.mp (memLp_indicator_const 1 hB _ (Or.inr hBfinite))
+    memLp_one_iff_integrable.mp (memLp_indicator_const 1 hB.nullMeasurableSet _ (Or.inr hBfinite))
   have hUK : Integrable (K.indicator U) μ := (integrable_indicator_iff hK).mpr hUi
   have h := integral_mono (hi.const_mul T) hUK (fun x => by
     by_cases hx : x ∈ K

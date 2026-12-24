@@ -74,8 +74,10 @@
     },
     "Tablet/AtomicTestClipping.lean": {
       "original_sha256": "d7f8a81224c8f7b944100c44baf1e704cfc8bc8ad8a9df4e03ca7a6e367587ad",
-      "candidate_sha256": "149bb8017152bf6aa0a8e5c0a55e1277f74364dfc99ec1cfa33f0be622f341c5",
-      "compatibility_change": false
+      "candidate_sha256": "bccdf8191dd418e5c39358edaf6e46a194076c8272370833a639e95560460dc8",
+      "compatibility_change": false,
+      "before_preflight_r2_sha256": "149bb8017152bf6aa0a8e5c0a55e1277f74364dfc99ec1cfa33f0be622f341c5",
+      "preflight_r2_compatibility_repair": true
     },
     "Tablet/BoundedHessianAllCutoffsClosedPI.lean": {
       "original_sha256": "810ae6298f92d930171a313c5ff6683d63a8825c52a67ab4edaff215d57cda0f",
@@ -280,8 +282,10 @@
     },
     "Tablet/FixedNGibbsAmplitudeClipping.lean": {
       "original_sha256": "183eedaa5be0934f7bdb0cffe5b47efed6cf0852cbe8c44a6f8a93bfea15c342",
-      "candidate_sha256": "377e9b7277b67fef8286eae66314a62a0f66b98b0beb1ad2c744e247f42a58b9",
-      "compatibility_change": false
+      "candidate_sha256": "635f1a9c9a6ce87bb6f0f4817f46ee96587c80f7685d92e4659ca9bbe563af82",
+      "compatibility_change": false,
+      "before_preflight_r2_sha256": "377e9b7277b67fef8286eae66314a62a0f66b98b0beb1ad2c744e247f42a58b9",
+      "preflight_r2_compatibility_repair": true
     },
     "Tablet/FixedNGibbsBoundedBackgroundPI.lean": {
       "original_sha256": "861274fc0a647b07e5775dcbd7cd1d435b25752e0a76770df0d345a95eeb6711",
@@ -805,6 +809,15 @@
       "Tablet/FinitePairLocalCutoffEnergy.lean"
     ],
     "status": "compatibility repair pending next exact-commit proof-bearing preflight",
+    "math_scope": "No target theorem statement or physical definition changed."
+  },
+  "preflight_r2": {
+    "failed_run": "51630818369",
+    "changed_files": [
+      "Tablet/AtomicTestClipping.lean",
+      "Tablet/FixedNGibbsAmplitudeClipping.lean"
+    ],
+    "status": "compatibility repair pending exact-commit proof-bearing preflight",
     "math_scope": "No target theorem statement or physical definition changed."
   }
 }

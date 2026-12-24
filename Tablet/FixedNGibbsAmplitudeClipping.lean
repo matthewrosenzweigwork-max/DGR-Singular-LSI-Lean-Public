@@ -168,7 +168,7 @@ theorem FixedNGibbsAmplitudeClipping (N d : ℕ) (hN : 2 ≤ N) (hd : 3 ≤ d)
     have hB : MeasurableSet B := hK.inter (measurableSet_lt measurable_const hU)
     have hBfinite : μ B ≠ (⊤ : ℝ≥0∞) := ne_top_of_le_ne_top hfinite (measure_mono inter_subset_left)
     have hi : Integrable (B.indicator (fun _ : ParticleConfig d N => (1 : ℝ))) μ :=
-      memLp_one_iff_integrable.mp (memLp_indicator_const 1 hB _ (Or.inr hBfinite))
+      memLp_one_iff_integrable.mp (memLp_indicator_const 1 hB.nullMeasurableSet _ (Or.inr hBfinite))
     have hUK : Integrable (K.indicator U) μ := (integrable_indicator_iff hK).mpr hUi
     have h := integral_mono (hi.const_mul T) hUK (fun x => by
       by_cases hx : x ∈ K
