@@ -20,9 +20,10 @@ classification:
   - math.PR
   - math.AP
   msc2020:
-  - 60K35
-  - 82B21
-  - 46E35
+  - "60E15"
+  - "82B21"
+  - "46E35"
+  - "60K35"
 sources:
 - title: Whole-space Riesz Poincaré inequalities beyond Gaussian references
   type: other
