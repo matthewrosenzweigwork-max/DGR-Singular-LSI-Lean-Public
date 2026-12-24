@@ -1,0 +1,118 @@
+version: v0.4
+project:
+  name: Uniform Poincaré inequalities for Riesz gases — whole-space diffusive extension
+  description: This formalization establishes uniform Poincaré inequalities for labeled interacting Riesz particles
+    in Euclidean space, with constants independent of N≥2 and inverse temperature β in a prescribed bounded nonnegative
+    range. The verified statements treat d≥2 and d−2<s<d, with positive kernel coefficient. They cover the specified
+    confining potentials and their regular perturbations, the bounded logarithmic profile criterion with a one-particle
+    gap and its converse, tagged marginal transfer, prescribed-temperature modulated laws, and agreement of expanded
+    and literal Gibbs-law definitions.
+  authors:
+  - Matias Delgadino
+  - Rishabh Gvalani
+  - Matthew Rosenzweig
+  responsible_maintainers:
+  - Matthew Rosenzweig
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math-ph
+  msc2020:
+  - 60K35
+  - 82B21
+  - 46E35
+sources:
+- title: 'Uniform Poincaré inequalities for Riesz gases: diffusive extension in Lean'
+  authors:
+  - Matias Delgadino
+  - Rishabh Gvalani
+  - Matthew Rosenzweig
+  id: https://github.com/matthewrosenzweigwork-max/DGR-Singular-LSI-Lean-Public/tree/61f22c57f231fe22baafd8a807df45dd05dbe05f/Poincare/Diffusive/euclid
+  type: other
+  relationship: adapts
+  note: This is the previously released proof development, whose exact statements and mathematical definitions are
+    reproduced in the standalone Challenge. The manuscript itself is not included in that release; manuscript correspondence
+    is not newly asserted.
+  license: Apache-2.0
+related_formalizations:
+- id: https://github.com/matthewrosenzweigwork-max/DGR-Singular-LSI-Lean-Public/tree/933ab9a859aaa54a26246a4aeac1d92972c20c2d
+  relationship: builds-on
+  note: The copied Tablet modules carry forward definitions and proofs from the singular-Riesz functional inequalities
+    development. Exact copied-file origins and hashes are recorded in docs/TABLET-PROVENANCE.tsv.
+status:
+  scope: Exactly the eight sealed Euclidean declarations in the December release, not periodic or LSI theorems.
+    Smooth compactly supported tests, exact dimension/exponent ranges, confining and profile hypotheses, forward
+    and converse directions, quantifier order, temperature cap and Gibbs-law definitions are reproduced verbatim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    prompting_notes: AI-assisted prior formalization and verification; exact model identities not recorded in the
+      public release.
+  - method: agent
+    framework: ChatGPT
+    prompting_notes: Prepared the standalone mathematical statement surface and packaging port of the released proofs;
+      no new mathematical proof supplied.
+  notes: The original theorem and definition source text is preserved; compatibility adjustments for the new required
+    Lean version are recorded separately. Actual proof replay remains a condition of this candidate release.
+fidelity:
+  divergences: The original statement headers and primitive definitions are copied without mathematical changes.
+    The prior release contains no manuscript. The historical DRAFT suffixes are retained as part of the proved identifiers.
+    No weakening, claim of improved exponent range, or new manuscript comparison is made. See docs/release/ERRATA-AND-DEVIATIONS.md.
+review:
+  status: agent-reviewed
+  notes: Original archived release checked all 936 module replays across the two packages, all 14 target statement/axiom/ABI
+    checks and native Lake Comparator against approved statements. Portable builds and standard-axiom probes passed.
+    Those receipts are for Lean 4.33.0, not this toolchain migration; new official verification is pending.
+alignment:
+  namespace: RieszPoincareDraft
+  statements:
+  - source: Uniform whole-space Poincaré inequality for a regular perturbation of a confining potential
+    lean: RieszPoincareDraft.cor_Rperturb_DRAFT
+    module: RieszPoincare.Statements.cor_Rperturb_DRAFT
+    status: proved
+    note: Exact source statement from the sealed original release; current candidate replay pending.
+  - source: Prescribed-temperature whole-space modulated law, uniform inequality and failure in the absence of a
+      one-particle gap
+    lean: RieszPoincareDraft.cor_prescribed_gap_DRAFT
+    module: RieszPoincare.Statements.cor_prescribed_gap_DRAFT
+    status: proved
+    note: Exact source statement from the sealed original release; current candidate replay pending.
+  - source: Prescribed-temperature modulated law under a confining potential
+    lean: RieszPoincareDraft.cor_prescribed_well_DRAFT
+    module: RieszPoincare.Statements.cor_prescribed_well_DRAFT
+    status: proved
+    note: Exact source statement from the sealed original release; current candidate replay pending.
+  - source: Agreement of the expanded and literal Euclidean modulated laws under Corollary 3.2(2)
+    lean: RieszPoincareDraft.euclidModulatedLaw_agree_gap_DRAFT
+    module: RieszPoincare.Statements.euclidModulatedLaw_agree_gap_DRAFT
+    status: proved
+    note: Exact source statement from the sealed original release; current candidate replay pending.
+  - source: Agreement of the expanded and literal Euclidean modulated laws under Corollary 3.2(3)
+    lean: RieszPoincareDraft.euclidModulatedLaw_agree_well_DRAFT
+    module: RieszPoincare.Statements.euclidModulatedLaw_agree_well_DRAFT
+    status: proved
+    note: Exact source statement from the sealed original release; current candidate replay pending.
+  - source: Tagged-particle marginal bounds and transfer of the many-particle inequality to the reference law
+    lean: RieszPoincareDraft.pr_tag_euclid_DRAFT
+    module: RieszPoincare.Statements.pr_tag_euclid_DRAFT
+    status: proved
+    note: Exact source statement from the sealed original release; current candidate replay pending.
+  - source: Uniform Poincaré inequality for the canonical whole-space Gibbs law under the confining potential hypothesis
+    lean: RieszPoincareDraft.th_whole_DRAFT
+    module: RieszPoincare.Statements.th_whole_DRAFT
+    status: proved
+    note: Exact source statement from the sealed original release; current candidate replay pending.
+  - source: Whole-space sufficiency of the one-particle gap and converse when it is absent
+    lean: RieszPoincareDraft.thm_boundedprofile_DRAFT
+    module: RieszPoincare.Statements.thm_boundedprofile_DRAFT
+    status: proved
+    note: Exact source statement from the sealed original release; current candidate replay pending.
+acknowledgements: Lean and Mathlib contributors; Delgadino, Gvalani and Rosenzweig’s original singular-Riesz functional
+  inequalities development. See docs/release/SOURCE-ATTRIBUTION.md and docs/TABLET-PROVENANCE.tsv.

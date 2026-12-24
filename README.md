@@ -1,44 +1,37 @@
-# Singular Riesz functional inequalities in Lean
+# Uniform Poincaré inequalities for Riesz gases — whole-space diffusive extension
 
 Matias Delgadino, Rishabh Gvalani, and Matthew Rosenzweig.
 
-This repository contains the Lean proof sources for periodic logarithmic Sobolev and Poincaré inequalities and whole-space Riesz Poincaré inequalities. Precise assumptions and conclusions are given by the declarations linked below. The whole-space component does not claim a whole-space logarithmic Sobolev inequality.
+This formalization establishes uniform Poincaré inequalities for labeled interacting Riesz particles in Euclidean space, with constants independent of N≥2 and inverse temperature β in a prescribed bounded nonnegative range. The verified statements treat d≥2 and d−2<s<d, with positive kernel coefficient. They cover the specified confining potentials and their regular perturbations, the bounded logarithmic profile criterion with a one-particle gap and its converse, tagged marginal transfer, prescribed-temperature modulated laws, and agreement of expanded and literal Gibbs-law definitions.
 
-## Proof sources
+## Exact scope
 
-- [Periodic library](trials/periodic/project/Tablet.lean): 312 proof modules, including the uniform, modulated, and external-potential full-gradient inequalities.
-- [Whole-space library](trials/whole-space/project/Tablet.lean): 154 proof modules, including bounded-Hessian and growth-class closed Poincaré inequalities.
-- [Periodic application checks](trials/periodic/applications/) and [whole-space application checks](trials/whole-space/applications/) provide concrete specialization and statement checks.
+Exactly the eight sealed Euclidean declarations in the December release, not periodic or LSI theorems. Smooth compactly supported tests, exact dimension/exponent ranges, confining and profile hypotheses, forward and converse directions, quantifier order, temperature cap and Gibbs-law definitions are reproduced verbatim.
 
-All 466 proof modules are dependencies of their respective library entrypoint. The proof files, application files, toolchain declarations, and dependency manifests are unchanged from the source snapshot. Historical duplicate trees, archived ZIP files, and operational logs are omitted.
+- `RieszPoincareDraft.cor_Rperturb_DRAFT` — Uniform whole-space Poincaré inequality for a regular perturbation of a confining potential
+- `RieszPoincareDraft.cor_prescribed_gap_DRAFT` — Prescribed-temperature whole-space modulated law, uniform inequality and failure in the absence of a one-particle gap
+- `RieszPoincareDraft.cor_prescribed_well_DRAFT` — Prescribed-temperature modulated law under a confining potential
+- `RieszPoincareDraft.euclidModulatedLaw_agree_gap_DRAFT` — Agreement of the expanded and literal Euclidean modulated laws under Corollary 3.2(2)
+- `RieszPoincareDraft.euclidModulatedLaw_agree_well_DRAFT` — Agreement of the expanded and literal Euclidean modulated laws under Corollary 3.2(3)
+- `RieszPoincareDraft.pr_tag_euclid_DRAFT` — Tagged-particle marginal bounds and transfer of the many-particle inequality to the reference law
+- `RieszPoincareDraft.th_whole_DRAFT` — Uniform Poincaré inequality for the canonical whole-space Gibbs law under the confining potential hypothesis
+- `RieszPoincareDraft.thm_boundedprofile_DRAFT` — Whole-space sufficiency of the one-particle gap and converse when it is absent
 
-## Build
+The historical `DRAFT` suffix of each theorem is retained because these are the original *sealed* declarations, not unproved drafts. The mathematical definitions (including the interaction, Gibbs laws, and differentiation domain) are reproduced in `Challenge.lean`. Only the named theorem proof holes occur in Challenge; `Solution.lean` imports the original substantive proofs independently of Challenge. The proof source files are the original Apache-2.0 development with module-system wrappers for Palomar and the compiler pin migrated from Lean 4.33.0 to Lean 4.35.0 (Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`).
 
-Install elan from its official distribution. In either `trials/periodic/project` or `trials/whole-space/project`, run:
+## Verification
+
+Original release: see [verification](docs/release/VERIFICATION.md), [exact source](https://github.com/matthewrosenzweigwork-max/DGR-Singular-LSI-Lean-Public/tree/61f22c57f231fe22baafd8a807df45dd05dbe05f/Poincare/Diffusive/euclid), and [source migration inventory](docs/SOURCE-MIGRATION.json). The original release's successful verification does **not** certify this compiler migration. This candidate must pass a new clean build, axiom audit, and official Comparator preflight. No Palomar registration is claimed.
 
 ```sh
 lake exe cache get
 lake build
+lake build Solution Challenge
+lake env lean Audit.lean
 ```
 
-Both projects pin Lean 4.33.0 and Mathlib commit `db584cd6d46c92f209a44c0f1c829460d327499d`. The exact transitive dependency revisions are in each `lake-manifest.json`.
+The `Challenge` build emits intentional warnings for the 8 comparison theorem holes only; no such holes are permitted in the proof closure. The exact configuration is `comparator.json`. Run the pinned `Palomar preflight` workflow on the proposed public commit and inspect its full mechanical report before [registry submission](https://submit.palomar-registry.org/). The opposite-domain package is deliberately a distinct Lean project because the model modules share names.
 
-To run a Lean kernel replay after building, use `lake env leanchecker Tablet.ModuleName`, replacing `ModuleName` with the module being checked. Application checks are supplied separately and may require adding their containing directory to the Lean search path.
+## Licence and provenance
 
-## Provenance and verification
-
-`SOURCE_MANIFEST.json` records the SHA-256 and original Git blob identity of every copied input. Run `python3 scripts/check-source-integrity.py` to check those bytes.
-
-The source snapshot had successful source builds, kernel replays, and type/axiom checks in its original verification campaign; its GitHub verification run on 14 October 2026 also passed. This clean mirror preserves the checked proof bytes. Publication of this mirror is not a new independent kernel-verification run. Standard logical axioms permitted by the source projects are `propext`, `Classical.choice`, and `Quot.sound`.
-
-The upstream snapshot is commit `664d3fdb102267d3e7440fd4889dc2fe1a354855`. No upstream runtime Git history is imported. Historical certificates and logs remain in the authors' original repository.
-
-## Diffusive Poincaré extension
-
-The [diffusive Poincaré extension](Poincare/Diffusive/) supplies separately buildable periodic and whole-space packages. Its scope, verification, and license are documented there.
-
-## Citation
-
-See [CITATION.bib](CITATION.bib). This repository is a software source release; it is not a substitute for the forthcoming mathematical paper.
-
-No new license is assigned to the original snapshot in `trials/`. Third-party dependencies retain their respective licenses.
+Apache-2.0 for the copied December Poincaré release and packaging only. No licence is assigned here to any excluded trials or manuscript. The predecessor Tablet modules retain their original attribution; see [source attribution](docs/release/SOURCE-ATTRIBUTION.md) and [file origins](docs/TABLET-PROVENANCE.tsv). Third-party dependencies retain their own licences. See [citation](CITATION.bib).
