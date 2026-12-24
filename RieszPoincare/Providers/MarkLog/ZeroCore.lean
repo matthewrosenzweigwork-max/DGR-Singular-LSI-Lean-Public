@@ -267,9 +267,9 @@ theorem markedLogZero {s b L : ℝ} {V : OneParticle d → ℝ} (hW : WeakWell V
     intro ψ hψ hψs w
     have h := hWμ ψ hψ hψs w
     have e1 : ∫ x, fderiv ℝ ψ x w * ρ x = ∫ x, fderiv ℝ ψ x w ∂μ := by
-      rw [← integral_toReal_rnDeriv_mul hac]; congr 1; ext x; simp only [ρ, dens]; ring
+      rw [← Measure.integral_toReal_rnDeriv_mul hac]; congr 1; ext x; simp only [ρ, dens]; ring
     have e2 : ∫ x, ψ x * (ρ x * ⟪G x, w⟫) = ∫ x, ψ x * ⟪G x, w⟫ ∂μ := by
-      rw [← integral_toReal_rnDeriv_mul hac]; congr 1; ext x; simp only [ρ, dens]; ring
+      rw [← Measure.integral_toReal_rnDeriv_mul hac]; congr 1; ext x; simp only [ρ, dens]; ring
     rw [e1, e2, h]
   obtain ⟨hpos, hlogI, hlogW⟩ := weakLog_of_lower hρm hρ0 hρi hGm.aestronglyMeasurable hGK
     (fun R => dens_lower_of_weakEq hμ hac hWμ hGK R) hweakρ

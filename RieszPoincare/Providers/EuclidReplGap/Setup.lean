@@ -34,7 +34,7 @@ variable {d : ℕ}
 /-! ### The dyadic index -/
 
 lemma measurable_dyadicIndex (j : ℕ) : Measurable fun x : OneParticle d => dyadicIndex j x := by
-  refine measurable_pi_lambda _ fun k => ?_
+  refine Measurable.of_eval fun k => ?_
   exact Int.measurable_floor.comp (measurable_const.mul
     ((measurable_pi_apply k).comp (PiLp.continuous_ofLp 2 _).measurable))
 

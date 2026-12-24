@@ -235,7 +235,7 @@ theorem wSum_bilin {ξ : ℝ} (hξ : 0 ≤ ξ) (M : ℝ) (h : (E n) → ℝ) (x 
   rw [Finset.sum_eq_single i]
   · simp [EuclideanSpace.inner_single_left]; ring
   · intro j _ hj
-    simp [EuclideanSpace.inner_single_left, EuclideanSpace.single_apply, Ne.symm hj]
+    simp [EuclideanSpace.inner_single_left, PiLp.single_apply, Ne.symm hj]
   · intro h'; exact absurd (Finset.mem_univ i) h'
 
 /-- **Divergence part of `prop:whole-tail#field-covariance-identities`**:

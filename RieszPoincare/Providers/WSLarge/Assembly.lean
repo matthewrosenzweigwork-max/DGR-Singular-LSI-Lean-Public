@@ -1,5 +1,7 @@
 module
 
+public import Tablet.ProbabilityMapCompat
+
 public import RieszPoincare.Providers.WSLarge.Interfaces
 public import RieszPoincare.Providers.EuclidBulkCore.Basic
 public import RieszPoincare.Providers.EuclidCondVar.LocalCount

@@ -152,7 +152,7 @@ lemma gradSq_comp_affT (c : OneParticle d) (w : ℝ) {h : ParticleConfig d n →
     ContinuousLinearEquiv.coe_coe, map_smul, smul_eq_mul]
   have : (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n × Fin d => ℝ)).symm (Pi.single p 1) =
       EuclideanSpace.single p 1 := by
-    ext q; simp [EuclideanSpace.single_apply, Pi.single_apply]
+    ext q; simp [PiLp.single_apply, Pi.single_apply]
   rw [this]; ring
 
 lemma affT_permP (c : OneParticle d) (w : ℝ) (σ : Equiv.Perm (Fin n)) (x : Fin n × Fin d → ℝ) :

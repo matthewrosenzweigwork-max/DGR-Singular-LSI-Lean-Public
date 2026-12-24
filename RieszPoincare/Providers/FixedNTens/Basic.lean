@@ -112,7 +112,7 @@ variable [MeasurableSpace E]
 
 lemma measurable_pathPt {n : ℕ} (j : ℕ) :
     Measurable fun p : (Fin n → E) × (Fin n → E) => pathPt j p.1 p.2 := by
-  refine measurable_pi_lambda _ fun a => ?_
+  refine Measurable.of_eval fun a => ?_
   by_cases h : (a : ℕ) < j
   · simp only [pathPt, if_pos h]; exact (measurable_pi_apply a).comp measurable_snd
   · simp only [pathPt, if_neg h]; exact (measurable_pi_apply a).comp measurable_fst

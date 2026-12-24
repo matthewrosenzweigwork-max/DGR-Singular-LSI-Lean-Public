@@ -1,5 +1,7 @@
 module
 
+public import Tablet.ProbabilityMapCompat
+
 public import RieszPoincare.Providers.WholeMicro.Upstream.Chamber.Law
 
 @[expose] public section

@@ -251,7 +251,7 @@ theorem step_left (hh : Measurable h) (hs : 0 ≤ s) (hb : 0 ≤ bds) (hθ : 0 �
     gasW (rieszG s bds) θ p.1 * tagW (rieszG s bds) θ p.2 (fun i => p.1 (k.succAbove i)) *
       ENNReal.ofReal ((h (Function.update p.1 k p.2) - h p.1) ^ 2)
   have hsA : Measurable fun Y : Fin (m + 1) → OneParticle d => fun i => Y (k.succAbove i) :=
-    measurable_pi_lambda _ fun i => measurable_pi_apply _
+    Measurable.of_eval fun i => measurable_pi_apply _
   have hΦ : Measurable Φ := by
     refine ((hW.comp measurable_fst).mul (hT.comp (measurable_snd.prodMk
       (hsA.comp measurable_fst)))).mul ?_
@@ -377,7 +377,7 @@ theorem step_right {β : ℝ} (b : OneParticle d → ℝ) [IsProbabilityMeasure 
   have hT := measurable_tagW (rieszG (d := d) s bds) (measurable_rieszG s bds) θ m
   have hWm := measurable_gasW (rieszG (d := d) s bds) (measurable_rieszG s bds) θ
   have hsA : Measurable fun Y : Fin (m + 1) → OneParticle d => fun i => Y (k.succAbove i) :=
-    measurable_pi_lambda _ fun i => measurable_pi_apply _
+    Measurable.of_eval fun i => measurable_pi_apply _
   -- the right side as an integral over the exterior
   have hR : ∫⁻ Y, gasW (rieszG s bds) θ Y *
       ENNReal.ofReal (wsTagVar s bds β b f k (configEquiv d (m + 1) Y))

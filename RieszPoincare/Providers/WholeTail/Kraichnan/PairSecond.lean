@@ -128,7 +128,7 @@ lemma wSum_hess_incr (hn : 1 ≤ n) {ξ : ℝ} (hξ0 : 0 < ξ) (hξ2 : ξ < 2) (
   rw [wSum_congr e, wSum_finsetSum _ fun a _ => hI' a]
   simp_rw [wSum_finsetSum _ fun b _ => hI _ b]
   simp_rw [← wSum_const_mul, wSum_increment hn hξ0 hξ2 M h x y]
-  simp only [EuclideanSpace.inner_single_left, EuclideanSpace.single_apply, mul_add,
+  simp only [EuclideanSpace.inner_single_left, PiLp.single_apply, mul_add,
     Finset.sum_add_distrib, incrM]
   congr 1
   · rw [Finset.mul_sum]

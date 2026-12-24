@@ -1,5 +1,7 @@
 module
 
+public import Tablet.ProbabilityMapCompat
+
 public import RieszPoincare.Providers.BPCompact.Sphere
 
 @[expose] public section
@@ -92,7 +94,7 @@ theorem bpTaggedCompactness : BPTaggedCompactnessStep := by
     have hmeas : Measurable fun μ : Measure (OneParticle d) =>
         Φ (fun i => tagPairing μ (φ i)) :=
       Φ.continuous.measurable.comp
-        (measurable_pi_lambda _ fun i => measurable_tagPairing _ (hφ i).1.measurable)
+        (Measurable.of_eval fun i => measurable_tagPairing _ (hφ i).1.measurable)
     rw [integral_map hpull hmeas.aestronglyMeasurable]
     refine h.congr fun k => ?_
     change ∫ P, F P ∂((ν (τ k)).map (tagPush (hN (τ k)))) = _

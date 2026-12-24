@@ -245,7 +245,7 @@ theorem markedLogPos_prob {s b β L : ℝ} {V : OneParticle d → ℝ} (hK : Ker
     have hl : ∫ x, (divergence (fun y => ψ y • w) x - ⟪ψ x • w, gradient V x - Fm x⟫) ∂μ =
         ∫ x, ρ x * (fderiv ℝ ψ x w - ψ x * fderiv ℝ V x w + ψ x * ⟪Fm x, w⟫) := by
       simp only [ρ, dens]
-      rw [integral_toReal_rnDeriv_mul hac]
+      rw [Measure.integral_toReal_rnDeriv_mul hac]
       congr 1
       ext x
       rw [marked_integrand_smul hψ V Fm w x]

@@ -273,7 +273,7 @@ theorem IsCyl.aestronglyMeasurable {F : Measure (OneParticle d) → ℝ} (hF : I
     AEStronglyMeasurable (fun a => F (ι' a)) m := by
   obtain ⟨ι, _, φ, Ψ, hφ, hΨ, hF⟩ := hF
   have hmeas : Measurable fun a => Ψ fun i => tagPairing (ι' a) (φ i) :=
-    hΨ.measurable.comp (measurable_pi_lambda _ fun i =>
+    hΨ.measurable.comp (Measurable.of_eval fun i =>
       (measurable_tagPairing _ (hφ i).1.measurable).comp hι)
   exact hmeas.aestronglyMeasurable.congr (hmass.mono fun a ha => (hF _ ha).symm)
 

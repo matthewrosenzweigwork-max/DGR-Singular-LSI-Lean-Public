@@ -60,7 +60,7 @@ lemma blkIns_congr {S : Finset (Fin N)} {X Y : Fin N → OneParticle d}
 
 lemma measurable_blkIns (S : Finset (Fin N)) :
     Measurable fun p : (Fin N → OneParticle d) × ParticleConfig d S.card => blkIns S p.1 p.2 := by
-  refine measurable_pi_lambda _ fun k => ?_
+  refine Measurable.of_eval fun k => ?_
   by_cases hk : k ∈ S
   · simp only [blkIns, hk, dite_true]
     exact (measurable_particlePosition _).comp measurable_snd

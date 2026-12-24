@@ -227,7 +227,7 @@ lemma measurable_Phi_capM (L : ℝ) :
       (fun μ => continuous_tagPairing_phi4 L (capM μ) i)
       (fun ζ => (measurable_tagPairing _ (continuous_phi4 L ζ i).measurable).comp measurable_capM)
     exact this.comp measurable_swap
-  exact continuous_PhiFn.measurable.comp (measurable_pi_lambda _ hi)
+  exact continuous_PhiFn.measurable.comp (Measurable.of_eval hi)
 
 /-- `(X, ζ) ↦ Φ(pr(μ̃_X, ζ))` is continuous. -/
 lemma continuous_Phi_tag {N : ℕ} (hN : 0 < N) (L : ℝ) :

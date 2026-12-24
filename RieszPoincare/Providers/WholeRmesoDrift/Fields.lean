@@ -276,7 +276,7 @@ theorem famSum_bilin {ξ lam : ℝ} (hξ : 0 < ξ) (hlam : 0 < lam) (h : (E n) �
   rw [Finset.sum_eq_single i]
   · simp [EuclideanSpace.inner_single_left]; ring
   · intro j _ hj
-    simp [EuclideanSpace.inner_single_left, EuclideanSpace.single_apply, Ne.symm hj]
+    simp [EuclideanSpace.inner_single_left, PiLp.single_apply, Ne.symm hj]
   · intro h'; exact absurd (Finset.mem_univ i) h'
 
 /-! ### Acceleration and divergence -/
@@ -487,7 +487,7 @@ lemma famSum_hess_incr (hn : 1 ≤ n) {ξ lam : ℝ} (hξ0 : 0 < ξ) (hξ2 : ξ 
   rw [famSum_congr e, famSum_finsetSum _ fun a _ => hI' a]
   simp_rw [famSum_finsetSum _ fun b _ => hI _ b]
   simp_rw [← famSum_const_mul, (famSum_increment hn hξ0 hξ2 hlam h x y _ _).2]
-  simp only [EuclideanSpace.inner_single_left, EuclideanSpace.single_apply, mul_add,
+  simp only [EuclideanSpace.inner_single_left, PiLp.single_apply, mul_add,
     Finset.sum_add_distrib, incrL]
   congr 1
   · rw [Finset.mul_sum]

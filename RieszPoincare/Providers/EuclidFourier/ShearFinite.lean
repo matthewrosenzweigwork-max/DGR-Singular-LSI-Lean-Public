@@ -91,7 +91,7 @@ lemma norm_transv_sq (k : E n) (hk : k ≠ 0) (m : Fin (n + 1)) :
     ‖transv k m‖ ^ 2 = 1 - k m * k m / ‖k‖ ^ 2 := by
   rw [← real_inner_self_eq_norm_sq, inner_transv, inner_k_transv, mul_zero, sub_zero]
   unfold transv
-  simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, EuclideanSpace.single_apply,
+  simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, PiLp.single_apply,
     if_true]
   rw [real_inner_comm (EuclideanSpace.single m 1) k, ← coord_eq_inner]; ring
 

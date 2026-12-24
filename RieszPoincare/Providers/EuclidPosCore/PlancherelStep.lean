@@ -186,7 +186,7 @@ theorem plancherelStep : PlancherelStep := by
     intro ℓ
     rw [norm_charFun_sq μ ℓ]
     simp only [fourSq, cosF, sinF, cosT, sinT, ρ, dens]
-    rw [integral_toReal_rnDeriv_mul hac, integral_toReal_rnDeriv_mul hac]
+    rw [Measure.integral_toReal_rnDeriv_mul hac, Measure.integral_toReal_rnDeriv_mul hac]
   have hF1 : ∀ ℓ, fourSq ρ ℓ ≤ 1 := fun ℓ => by
     rw [hF]
     have := norm_charFun_le_one (μ := μ) ℓ

@@ -224,7 +224,7 @@ def tileViol (K u : ℝ) (M N i j : ℕ) (τ : Fin d → ℤ) {n : ℕ} (X : Par
       dyadicIndex i (ParticlePosition X a) = τ).card
 
 lemma measurable_dyadicIndex' (j : ℕ) : Measurable fun x : OneParticle d => dyadicIndex j x := by
-  refine measurable_pi_lambda _ fun k => ?_
+  refine Measurable.of_eval fun k => ?_
   exact Int.measurable_floor.comp (measurable_const.mul
     ((by fun_prop : Continuous fun x : OneParticle d => x k).measurable))
 

@@ -76,7 +76,7 @@ lemma inner_single_single (i j : Fin (n + 1)) :
     ⟪(EuclideanSpace.single i (1 : ℝ) : E n), EuclideanSpace.single j 1⟫ =
       if i = j then 1 else 0 := by
   rw [inner_single_right']
-  simp [EuclideanSpace.single_apply, eq_comm]
+  simp [PiLp.single_apply, eq_comm]
 
 /-- Coordinate form of `bgk`, for `k ≠ 0`. -/
 lemma bgk_coord (w : (E n) → ℝ) {k : E n} (hk : k ≠ 0) (x : E n) :

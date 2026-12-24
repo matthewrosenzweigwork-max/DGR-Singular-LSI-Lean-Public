@@ -1,5 +1,7 @@
 module
 
+public import Tablet.ProbabilityMapCompat
+
 public import RieszPoincare.Providers.WSLarge.ReplGap
 public import RieszPoincare.Providers.EuclidBulkCore.JComparison
 

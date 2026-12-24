@@ -309,7 +309,7 @@ theorem posCore_of_steps (h1 : PlancherelStep) (h2 : ForceStep) (h3 : LogDensity
     have hl : ∫ x, (divergence (fun y => ψ y • w) x - ⟪ψ x • w, gradient V x⟫) ∂μ' =
         ∫ x, ρ x * (fderiv ℝ ψ x w - ψ x * fderiv ℝ V x w) := by
       simp only [ρ, dens]
-      rw [integral_toReal_rnDeriv_mul hac]
+      rw [Measure.integral_toReal_rnDeriv_mul hac]
       congr 1
       ext x
       rw [divergence_smul_const (hψ.differentiable (by simp)), real_inner_smul_left,

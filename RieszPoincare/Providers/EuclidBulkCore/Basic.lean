@@ -85,7 +85,7 @@ lemma cfgOf_ofCfg (X : ParticleConfig d N) : cfgOf (ofCfg X) = X := rfl
 lemma ofCfg_cfgOf (Y : Fin N → OneParticle d) : ofCfg (cfgOf Y) = Y := rfl
 
 lemma measurable_ofCfg : Measurable (ofCfg : ParticleConfig d N → Fin N → OneParticle d) :=
-  measurable_pi_lambda _ fun i => TagEuclid.measurable_particlePosition i
+  Measurable.of_eval fun i => TagEuclid.measurable_particlePosition i
 
 lemma continuous_cfgOf : Continuous (cfgOf : (Fin N → OneParticle d) → ParticleConfig d N) := by
   unfold cfgOf; fun_prop

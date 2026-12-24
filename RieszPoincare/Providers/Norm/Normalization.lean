@@ -1,5 +1,7 @@
 module
 
+public import Tablet.ProbabilityMapCompat
+
 public import Tablet.GibbsLaw
 public import Tablet.ReferenceLaw
 public import RieszPoincare.Providers.TagEuclid.Model

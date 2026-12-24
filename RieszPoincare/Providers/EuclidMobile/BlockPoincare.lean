@@ -189,7 +189,7 @@ lemma measurable_blkW_left (s b θ : ℝ) {q : OneParticle d → ℝ} (hqm : Mea
 
 lemma measurable_blkIns_left (S : Finset (Fin N)) (X : Fin N → OneParticle d) :
     Measurable fun y : ParticleConfig d S.card => blkIns S X y := by
-  refine measurable_pi_lambda _ fun k => ?_
+  refine Measurable.of_eval fun k => ?_
   by_cases hk : k ∈ S
   · simp only [blkIns, hk, dite_true]
     exact measurable_particlePosition _

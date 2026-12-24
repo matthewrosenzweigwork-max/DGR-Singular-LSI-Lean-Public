@@ -1,5 +1,7 @@
 module
 
+public import Tablet.ProbabilityMapCompat
+
 public import RieszPoincare.Providers.WSLarge.Interfaces
 public import RieszPoincare.Providers.EuclidReplGap.Gap
 public import RieszPoincare.Providers.BoundedProfile.Converse

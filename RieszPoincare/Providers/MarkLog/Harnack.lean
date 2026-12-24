@@ -371,7 +371,7 @@ theorem absCont_of_weakEq {μ : Measure (OneParticle d)} [IsFiniteMeasure μ]
 /-- `mmol μ n = φₙ * ρ` for `μ ≪ dx`. -/
 lemma mmol_eq_mollify {μ : Measure (OneParticle d)} [IsFiniteMeasure μ] (hac : μ ≪ volume)
     (n : ℕ) (x : OneParticle d) : mmol μ n x = mollify n (dens μ) x := by
-  rw [mmol, mollify_apply, ← integral_toReal_rnDeriv_mul hac]
+  rw [mmol, mollify_apply, ← Measure.integral_toReal_rnDeriv_mul hac]
   congr 1; ext y; simp only [dens]; ring
 
 /-- **Local positive lower bound of the density** (`β = 0`, source L3546–L3549). -/

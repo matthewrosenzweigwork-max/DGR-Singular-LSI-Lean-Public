@@ -55,7 +55,7 @@ lemma piLaw_eq_withDensity (hd : 1 ≤ d) {s b β : ℝ} (hs : 0 < s) (hb : 0 < 
   have hid : (ofCfg ∘ e : (Fin N → OneParticle d) → Fin N → OneParticle d) = id := by
     funext Y; exact ofCfg_configEquiv Y
   have hm : Measurable (ofCfg : ParticleConfig d N → Fin N → OneParticle d) :=
-    measurable_pi_lambda _ fun i => measurable_particlePosition i
+    Measurable.of_eval fun i => measurable_particlePosition i
   rw [piLaw, hbulk, Measure.map_map hm e.measurable, hid, Measure.map_id]
   refine withDensity_congr_ae ?_
   filter_upwards [interactionWeight_ae (N := N) hs hb hβ (refLaw q)] with Y hY

@@ -273,7 +273,7 @@ theorem setIntegral_preimage_nonpos {n : ℕ} (φ : Fin n → OneParticle d → 
       ≤ 0 := by
   set π : Measure (OneParticle d) → (Fin n → ℝ) := fun μ i => tagPairing μ (φ i) with hπdef
   have hπ : Measurable π :=
-    measurable_pi_lambda _ fun i => measurable_tagPairing _ (hφ i).1.1.measurable
+    Measurable.of_eval fun i => measurable_tagPairing _ (hφ i).1.1.measurable
   have hopen : ∀ U, IsOpen U → ∫ μ in π ⁻¹' U, H μ ∂Θ ≤ 0 := by
     intro U hU
     obtain ⟨g, hgc, hg01, -, -, hgl⟩ := exists_smooth_approx hU
@@ -342,7 +342,7 @@ theorem ld4Localize : LD4LocalizeStep := by
   obtain ⟨ψ, hψ, hgood⟩ := exists_test_family (d := d)
   let π : ∀ n : ℕ, Measure (OneParticle d) → (Fin n → ℝ) := fun n μ i => tagPairing μ (ψ i)
   have hπ : ∀ n, Measurable (π n) := fun n =>
-    measurable_pi_lambda _ fun i => measurable_tagPairing _ (hψ i).1.1.measurable
+    Measurable.of_eval fun i => measurable_tagPairing _ (hψ i).1.1.measurable
   let ℱ : Filtration ℕ (inferInstance : MeasurableSpace (Measure (OneParticle d))) :=
     { seq := fun n => MeasurableSpace.comap (π n) inferInstance
       mono' := by
@@ -351,7 +351,7 @@ theorem ld4Localize : LD4LocalizeStep := by
         simp only
         rw [this, ← MeasurableSpace.comap_comp]
         exact MeasurableSpace.comap_mono
-          (measurable_pi_lambda _ fun i => measurable_pi_apply _).comap_le
+          (Measurable.of_eval fun i => measurable_pi_apply _).comap_le
       le' := fun n => (hπ n).comap_le }
   have hlev : ∀ n, Θ[H|ℱ n] ≤ᵐ[Θ] 0 := fun n => by
     refine condExp_nonpos_of (ℱ.le n) hH fun A hA => ?_
