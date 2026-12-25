@@ -1,13 +1,8 @@
 version: v0.4
 project:
   name: Uniform whole-space Riesz Poincaré inequalities — sub-Coulomb and Coulomb
-  description: Particle-number-uniform whole-space Riesz Poincaré inequalities in dimensions d≥3 for 0<s≤d−2. The
-    three principal endpoints treat two-sided Hessian bounds and general growth-class assumptions, bounded positive
-    measurable multipliers, bounded nonnegative coupling intervals, positive cutoffs and the singular zero-cutoff
-    limit. The growth-class statements retain all three class-uniform, individual-potential, and standard Gaussian
-    clauses. The inequalities hold on the closed physical gradient graph. Two further proved declarations identify
-    constants in that graph and equality with the closure of the collision-free smooth core. This project makes
-    no whole-space logarithmic Sobolev inequality claim.
+  description: >-
+    Particle-number-uniform whole-space Riesz Poincaré inequalities on the closed physical gradient graph for d≥3, 0<s≤d−2, N≥2, and 0≤coupling≤B. The bounded-Hessian theorem assumes a C² confining potential with κI≤Hess V≤KI, 0<κ≤K, and a measurable multiplier b with 0<bmin≤b(x)≤bmax everywhere and bmax/bmin≤L, L≥1; it covers every cutoff ε≥0. The positive-cutoff and zero-cutoff growth-class theorems separately treat ε>0 and ε=0. Each contains three clauses: uniform over a fixed class of C² potentials with Hessian≥κI, a global minimizer m and centered bound V(x+m)−V(m)≤M(R) for |x|≤R, R>0, and ΔV≤a|∇V|^(2/(s+1))+C(a) for every a>0; an individual C² potential with the same Hessian lower and growth conditions, where the constants may depend on the potential; and the standard Gaussian reference. The first two clauses allow the bounded multiplier described above. Two supporting statements hold for s>0 without the upper bound s≤d−2: the constant one with zero gradient belongs to the closed gradient graph (d>0), and the closure of the collision-free smooth core equals that graph (d≥3), for C² potentials with Hessian≥κI, κ>0, bounded positive measurable multipliers, and nonnegative coupling and cutoff. No logarithmic endpoint or whole-space logarithmic Sobolev inequality is claimed.
   authors:
   - Matias Delgadino
   - Rishabh Gvalani
@@ -63,39 +58,38 @@ automation:
     version only.
 fidelity:
   divergences: Original principal and supporting target headers copied without changes. Prior October donor compatibility
-    edits on 22 modules recorded separately, preserving mathematical statements and arguments; new compiler verification
-    required. No other trial manuscript or source relicensing implied.
+    edits on 22 modules recorded separately, preserving mathematical statements and arguments; exact migrated proof-bearing candidate passed official preflight; metadata revision intake verification required. No other trial manuscript or source relicensing implied.
 review:
   status: agent-reviewed
   notes: The original release reports prior successful source builds, kernel replays and type/axiom checks, including
     GitHub verification 14 October 2026. Old migration donor has bounded independent statement review and source-level
-    compatibility audits; new official proof-bearing verification is pending.
+    compatibility audits; the unchanged proof-bearing candidate passed official preflight run 51657956292; the metadata-only revision still requires official intake verification.
 alignment:
   statements:
   - source: 'Bounded Hessian, all nonnegative cutoffs: uniform closed-gradient Poincaré inequality'
     lean: BoundedHessianAllCutoffsClosedPI
     module: Tablet.BoundedHessianAllCutoffsClosedPI
     status: proved
-    note: Original verified source statement; new candidate verification pending.
+    note: Original verified source statement; unchanged proof passed official preflight; metadata revision intake verification pending.
   - source: 'Growth class, positive cutoff: fixed growth class, individual potential, and Gaussian clauses'
     lean: GrowthClassPositiveCutoffClosedPI
     module: Tablet.GrowthClassPositiveCutoffClosedPI
     status: proved
-    note: Original verified source statement; new candidate verification pending.
+    note: Original verified source statement; unchanged proof passed official preflight; metadata revision intake verification pending.
   - source: 'Growth class, zero cutoff: fixed growth class, individual potential, and Gaussian clauses'
     lean: GrowthClassZeroCutoffClosedPI
     module: Tablet.GrowthClassZeroCutoffClosedPI
     status: proved
-    note: Original verified source statement; new candidate verification pending.
+    note: Original verified source statement; unchanged proof passed official preflight; metadata revision intake verification pending.
   - source: Constant function belongs to the closed gradient graph with gradient zero
     lean: GibbsClosedConstants
     module: Tablet.GibbsClosedConstants
     status: proved
-    note: Original verified source statement; new candidate verification pending.
+    note: Original verified source statement; unchanged proof passed official preflight; metadata revision intake verification pending.
   - source: Closure of the collision-free core equals the full closed gradient graph
     lean: GibbsClosedCoreEquality
     module: Tablet.GibbsClosedCoreEquality
     status: proved
-    note: Original verified source statement; new candidate verification pending.
+    note: Original verified source statement; unchanged proof passed official preflight; metadata revision intake verification pending.
 acknowledgements: Lean and Mathlib contributors and the original Delgadino–Gvalani–Rosenzweig whole-space Riesz
   PI development. See docs/SOURCE-MIGRATION.json and prior migration donor records.
